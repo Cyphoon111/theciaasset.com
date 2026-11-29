@@ -45,7 +45,9 @@
       } catch { /* never in the visitor's way */ }
       if (queue.length) send(leaving);
     };
-    const t = (type, name, value) => { queue.push([type, name == null ? null : String(name).slice(0, 120), value == null ? null : value]); if (queue.length >= 30) send(false); };
+    // checkout steps go at once (a tab closed mid-checkout must not lose them); the rest in batches
+    const NOW_TYPES = new Set(['checkout_open', 'checkout_error', 'pay_press', 'pay_blocked', 'pay_error', 'paid', 'share']);
+    const t = (type, name, value) => { queue.push([type, name == null ? null : String(name).slice(0, 120), value == null ? null : value]); if (queue.length >= 30 || NOW_TYPES.has(type)) send(false); };
     t('view');
     setTimeout(() => send(false), 1500);
     setInterval(() => send(false), 15000);
@@ -62,6 +64,9 @@
       if (pct > maxScroll) maxScroll = pct;
     }, 1000);
     const leave = () => { t('leave', null, Math.round(active)); t('scroll', null, maxScroll); send(true); };
+    // and every 30 s while the page is in use, so a tab that is closed suddenly still has its time (the longest report counts)
+    let reported = 0;
+    setInterval(() => { if (active - reported >= 5000) { reported = active; t('leave', null, Math.round(active)); t('scroll', null, maxScroll); } }, 30000);
     addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); });
     addEventListener('pagehide', leave);
     // the sections reached (a third of one on screen), once each
@@ -75,7 +80,7 @@
     document.addEventListener('click', (e) => {
       const el = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], summary') : null;
       if (!el) return;
-      const name = (el.dataset.track || el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) || (el.id ? `#${el.id}` : el.tagName.toLowerCase());
+      const name = (el.dataset.track || el.getAttribute('aria-label') || el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) || (el.id ? `#${el.id}` : el.tagName.toLowerCase());
       const box = el.closest('dialog[id], section[id], header, footer');
       const where = box ? (box.id || box.tagName.toLowerCase()) : '';
       t('click', where ? `${where} · ${name}` : name);
