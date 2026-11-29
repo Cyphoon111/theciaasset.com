@@ -1402,3 +1402,72 @@ html:has(.zoom[open]) { overflow: hidden; }
 .size__table tbody th { font: 400 20px/1 var(--display); }
 .size__note { margin: 14px 0 0; font-size: 13.5px; color: var(--muted); }
 .size__table .size__print { color: var(--red-ink); font-weight: 700; }
+
+/* ---------- share the book (2026-11-29; site.js "share the book"). The bar: under "As seen on" and in the footer. Each icon
+   glows in its own colour on hover (Jason's rule: hover glow in the card's colour). The window: picture, message, the four
+   places as tick cards (all visible, no dropdown), one red button. ---------- */
+.shareb { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 18px; }
+.shareb__k { font: 700 12px/1 var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-ink); }
+.shareb__icons { display: inline-flex; gap: 10px; }
+.shareb__i { --c: var(--ink); display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--c); cursor: pointer; box-shadow: 0 8px 20px -16px rgba(0,0,0,.45); transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s, border-color .25s; }
+.shareb__i svg { width: 20px; height: 20px; fill: currentColor; }
+.shareb__i--facebook { --c: #1877f2; }
+.shareb__i--x { --c: #000; }
+.shareb__i--instagram { --c: #d62976; }
+.shareb__i--linkedin { --c: #0a66c2; }
+.shareb__i:hover, .shareb__i:focus-visible { background: var(--c); border-color: var(--c); color: #fff; transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 14px 28px -12px var(--c); }
+.shareb__i--instagram:hover, .shareb__i--instagram:focus-visible { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af 78%, #515bd4); }
+.shareb__all { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 700 13px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; }
+.shareb__all svg { width: 17px; height: 17px; fill: currentColor; }
+.shareb__all:hover, .shareb__all:focus-visible { background: var(--ink); color: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(0,0,0,.55); }
+.shareb--foot { margin: 0; gap: 10px 12px; }
+.shareb--foot .shareb__i { width: 40px; height: 40px; }
+.shareb--foot .shareb__i svg { width: 18px; height: 18px; }
+.shareb--foot .shareb__all { height: 40px; padding: 0 16px; font-size: 12px; }
+@media (max-width: 560px) { .shareb__k { flex-basis: 100%; text-align: center; } .shareb--foot { justify-content: flex-start; } .shareb--foot .shareb__k { text-align: left; } }
+
+.share { width: min(620px, calc(100% - 24px)); }
+.share__compose, .share__steps { display: grid; gap: 16px; }
+.share__compose[hidden], .share__steps[hidden] { display: none; }
+.share__card { margin: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--paper-2); box-shadow: 0 16px 34px -24px rgba(0,0,0,.6); }
+.share__card img { width: 100%; }
+.share__card figcaption { padding: 9px 13px; font: 500 13px/1.35 var(--body); color: var(--muted); }
+.share__card figcaption b { color: var(--ink); font-weight: 700; }
+.share__field { display: grid; gap: 7px; }
+.share__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.share__k { margin: 0; font: 700 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.share__hint { letter-spacing: .06em; text-transform: none; color: var(--muted); font-weight: 500; }
+.share__count { font: 600 12px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.share__count.is-over { color: var(--red-ink); }
+#shareMsg { width: 100%; min-height: 118px; padding: 12px 14px; border: 1px solid #d5d0c4; border-radius: 10px; background: #fff; color: var(--ink); font: 500 16px/1.5 var(--body); resize: vertical; outline: none; transition: border-color .2s, box-shadow .2s; }
+#shareMsg:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
+.share__reset { justify-self: start; padding: 2px 0; border: 0; background: none; color: var(--muted); font: 600 13px/1.4 var(--body); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.share__reset:hover { color: var(--red); }
+.share__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 9px; }
+.share__chip { --c: var(--ink); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 82px; padding: 0 6px; border: 1.5px solid #d5d0c4; border-radius: 12px; background: #fff; color: var(--ink); font: 700 13.5px/1 var(--body); cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s, transform .2s var(--ease); }
+.share__chip svg { width: 26px; height: 26px; fill: var(--c); }
+.share__chip--facebook { --c: #1877f2; }
+.share__chip--x { --c: #000; }
+.share__chip--instagram { --c: #d62976; }
+.share__chip--linkedin { --c: #0a66c2; }
+.share__chip:hover, .share__chip:focus-visible { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 16%, transparent); transform: translateY(-1px); }
+.share__chip[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); }
+.share__chip::after { content: ''; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border: 1.5px solid #cfcabd; border-radius: 50%; background: #fff; }
+.share__chip[aria-pressed="true"]::after { content: '✓'; border-color: var(--c); background: var(--c); color: #fff; font: 800 12px/17px var(--body); text-align: center; }
+.share__alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: -4px; }
+.share__more { display: inline-flex; align-items: center; gap: 7px; padding: 6px 2px; border: 0; background: none; color: var(--ink-2); font: 600 14px/1.2 var(--body); cursor: pointer; }
+.share__more svg { width: 17px; height: 17px; fill: currentColor; }
+.share__more:hover { color: var(--red); }
+.share__more[hidden] { display: none; }
+.share__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.share__list li { --c: var(--ink); display: flex; align-items: center; gap: 12px; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; font: 700 15.5px/1.2 var(--body); }
+.share__list li svg { width: 22px; height: 22px; fill: var(--c); flex: none; }
+.share__list li small { margin-left: auto; font: 700 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.share__list li.is-done { border-color: color-mix(in srgb, #1a8f4c 45%, var(--line)); background: color-mix(in srgb, #1a8f4c 6%, #fff); }
+.share__list li.is-done small { color: #1a8f4c; }
+.share__list li.is-next { border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 14%, transparent); }
+.share__list li.is-next small { color: var(--c); }
+.share__note { font-size: 15px; }
+.share__back { justify-self: center; }
+#shareNext[hidden] { display: none; }
+@media (max-width: 520px) { .share__chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .share { padding: 28px 18px 22px; } }
