@@ -1471,3 +1471,16 @@ html:has(.zoom[open]) { overflow: hidden; }
 .share__back { justify-self: center; }
 #shareNext[hidden] { display: none; }
 @media (max-width: 520px) { .share__chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } .share { padding: 28px 18px 22px; } }
+/* share the interview (2026-11-29): a button beside "As seen on", and the window's "what to share" choice (both visible) */
+.asseen { flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.asseen__share { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 700 13px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 26px -18px rgba(0,0,0,.35); transition: border-color .25s, box-shadow .25s, transform .25s var(--ease), color .25s; }
+.asseen__share svg { width: 17px; height: 17px; fill: var(--red); }
+.asseen__share:hover, .asseen__share:focus-visible { border-color: rgba(224, 18, 28, .45); color: var(--red); box-shadow: 0 0 0 4px rgba(224, 18, 28, .1), 0 16px 34px -14px var(--red-glow); transform: translateY(-2px); }
+.share__what { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; padding: 5px; border-radius: 14px; background: var(--paper-2); }
+.share__opt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 6px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2); font: 700 14px/1.2 var(--body); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.share__opt:hover { color: var(--ink); background: rgba(255,255,255,.7); }
+.share__opt[aria-checked="true"] { background: #fff; color: var(--ink); box-shadow: 0 0 0 1.5px var(--red), 0 8px 18px -12px var(--red-glow); }
+.share__optplay { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--red); flex: none; }
+.share__optplay svg { width: 14px; height: 14px; fill: #fff; }
+.share__card img { aspect-ratio: 1200 / 630; object-fit: cover; background: #0b0b0d; }
+@media (max-width: 520px) { .share__what { grid-template-columns: 1fr; } }

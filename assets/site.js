@@ -2084,8 +2084,27 @@
   (() => {
     const dlg = $('#share');
     if (!dlg) return;
-    const LINK = 'https://theciaasset.com/';
-    const DEFAULT = 'Who made Jeffrey Epstein? Investigator Jason Sullivan follows the records from 1964 to 2019 to the intelligence apparatus behind him. His new book, Jeffrey Epstein Was A CIA Asset, is out now: ebook, audiobook and hardcover.';
+    // what can be shared: the book (this site) or the Michael Franzese interview (Jason, 2026-11-29: "I would also like
+    // visitors to be able to share the interview"). The interview's post links to YouTube, whose own picture of the video
+    // shows in the post; its Instagram picture is our own art (no frames from the video).
+    const ITEMS = {
+      book: {
+        title: 'Share the book', link: 'https://theciaasset.com/',
+        msg: 'Who made Jeffrey Epstein? Investigator Jason Sullivan follows the records from 1964 to 2019 to the intelligence apparatus behind him. His new book, Jeffrey Epstein Was A CIA Asset, is out now: ebook, audiobook and hardcover.',
+        img: 'assets/share-card.jpg', alt: 'The picture your post will show: the cover of Jeffrey Epstein Was A CIA Asset, “Who made Jeffrey Epstein?”, and TheCIAAsset.com',
+        cap: 'Your post shows this picture and links to <b>theciaasset.com</b>',
+        ig: 'assets/share-instagram.jpg', igName: 'jeffrey-epstein-was-a-cia-asset.jpg', igTail: 'theciaasset.com',
+      },
+      interview: {
+        title: 'Share the interview', link: 'https://www.youtube.com/watch?v=gXxSB0iCw94',
+        msg: 'Michael Franzese sat down with investigator Jason Sullivan, author of Jeffrey Epstein Was A CIA Asset, to ask who made Jeffrey Epstein. Watch the full interview:',
+        img: 'https://i.ytimg.com/vi/gXxSB0iCw94/hqdefault.jpg', alt: 'The interview on YouTube',
+        cap: 'Your post shows the interview from <b>Michael Franzese’s YouTube channel</b>',
+        ig: 'assets/share-interview-instagram.jpg', igName: 'jason-sullivan-michael-franzese-interview.jpg', igTail: 'Watch it on Michael Franzese’s YouTube channel. The book: theciaasset.com',
+      },
+    };
+    let item = 'book';
+    const it = () => ITEMS[item];
     const NETS = { facebook: 'Facebook', x: 'X', instagram: 'Instagram', linkedin: 'LinkedIn' };
     const COLOR = { facebook: '#1877f2', x: '#000', instagram: '#d62976', linkedin: '#0a66c2' };
     const ORDER = ['facebook', 'x', 'instagram', 'linkedin'];
@@ -2093,7 +2112,8 @@
     const compose = $('#shareCompose'), steps = $('#shareSteps'), list = $('#shareList'), note = $('#shareNote');
     const next = $('#shareNext'), nextL = $('#shareNextL'), back = $('#shareBack'), reset = $('#shareReset');
     const nativeBtn = $('#shareNative'), copyBtn = $('#shareCopy'), copyL = $('#shareCopyL');
-    const chips = $$('.share__chip', dlg);
+    const chips = $$('.share__chip', dlg), opts = $$('.share__opt', dlg);
+    const title = $('#shareTitle'), img = $('#shareImg'), cap = $('#shareCap');
     const keep = {
       get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
       set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -2102,10 +2122,9 @@
     const phone = matchMedia('(pointer: coarse)').matches;
     let picked = new Set(ORDER);
     let queue = [], done = [];
-    let igFile = null;
+    const igFiles = {};
 
-    ta.value = keep.get('share_msg') || DEFAULT;
-    const msg = () => ta.value.trim() || DEFAULT;
+    const msg = () => ta.value.trim() || it().msg;
     const xLen = () => msg().length + 24;   // X counts any link as 23 characters, plus the space before it
 
     const paint = () => {
@@ -2122,17 +2141,28 @@
 
     const copy = (t) => { try { return navigator.clipboard.writeText(t).then(() => true, () => false); } catch { return Promise.resolve(false); } };
     const getIg = () => {   // the Instagram picture as a file, fetched ahead so a phone's share menu opens inside the tap
-      if (igFile !== null) return;
-      igFile = false;
-      fetch('assets/share-instagram.jpg').then((r) => r.blob()).then((b) => { igFile = new File([b], 'jeffrey-epstein-was-a-cia-asset.jpg', { type: 'image/jpeg' }); }).catch(() => { igFile = null; });
+      const k = item, x = it();
+      if (k in igFiles) return;
+      igFiles[k] = false;
+      fetch(x.ig).then((r) => r.blob()).then((b) => { igFiles[k] = new File([b], x.igName, { type: 'image/jpeg' }); }).catch(() => { delete igFiles[k]; });
+    };
+    // show one item: its title, picture, caption and message (each item keeps its own edited message)
+    const setItem = (k) => {
+      item = ITEMS[k] ? k : 'book';
+      const x = it();
+      opts.forEach((o) => o.setAttribute('aria-checked', String(o.dataset.item === item)));
+      title.textContent = x.title;
+      img.src = x.img; img.alt = x.alt; cap.innerHTML = x.cap;
+      ta.value = keep.get(`share_msg_${item}`) || (item === 'book' && keep.get('share_msg')) || x.msg;
+      getIg(); paint();
     };
 
     // opens one place; returns what to tell the visitor
     const openNet = (net) => {
-      const text = msg(), withLink = `${text} ${LINK}`;
+      const x = it(), LINK = x.link, text = msg(), withLink = `${text} ${LINK}`;
       if (net === 'x') {
         window.open(`https://x.com/intent/post?text=${enc(text)}&url=${enc(LINK)}`, '_blank', 'noopener');
-        return 'X opened in a new tab with your message, the link and the cover picture. Click Post there.';
+        return 'X opened in a new tab with your message, the link and its picture. Click Post there.';
       }
       if (net === 'linkedin') {
         window.open(`https://www.linkedin.com/feed/?shareActive=true&text=${enc(withLink)}`, '_blank', 'noopener');
@@ -2142,17 +2172,17 @@
       if (net === 'facebook') {
         window.open(`https://www.facebook.com/sharer/sharer.php?u=${enc(LINK)}`, '_blank', 'noopener');
         copy(text);
-        return 'Facebook opened in a new tab with the cover picture and link. Facebook doesn’t let websites fill in the words, so your message is copied: click in its text box and paste (⌘V, or Ctrl+V).';
+        return 'Facebook opened in a new tab with the picture and link. Facebook doesn’t let websites fill in the words, so your message is copied: click in its text box and paste (⌘V, or Ctrl+V).';
       }
       // Instagram
-      const caption = `${text}\n\ntheciaasset.com`;
+      const caption = `${text}\n\n${x.igTail}`, igFile = igFiles[item];
       if (phone && igFile && navigator.canShare && navigator.canShare({ files: [igFile] })) {
         copy(caption);
         navigator.share({ files: [igFile] }).catch(() => {});
         return 'Pick Instagram in your phone’s share menu. Your message is copied: paste it as the caption.';
       }
       const a = document.createElement('a');
-      a.href = 'assets/share-instagram.jpg'; a.download = 'jeffrey-epstein-was-a-cia-asset.jpg';
+      a.href = x.ig; a.download = x.igName;
       document.body.append(a); a.click(); a.remove();
       window.open('https://www.instagram.com/', '_blank', 'noopener');
       copy(caption);
@@ -2177,7 +2207,7 @@
       if (!net) return;
       const said = openNet(net);
       done.push(net);
-      note.textContent = queue.length ? said : `${said} That’s every place you picked. Thank you for sharing the book!`;
+      note.textContent = queue.length ? said : `${said} That’s every place you picked. Thank you for sharing ${item === 'book' ? 'the book' : 'the interview'}!`;
       drawSteps();
     };
 
@@ -2187,8 +2217,9 @@
       keep.set('share_nets', [...picked].join(','));
       paint();
     }));
-    ta.addEventListener('input', () => { keep.set('share_msg', ta.value); paint(); });
-    reset.addEventListener('click', () => { ta.value = DEFAULT; keep.set('share_msg', DEFAULT); paint(); ta.focus(); });
+    ta.addEventListener('input', () => { keep.set(`share_msg_${item}`, ta.value); paint(); });
+    reset.addEventListener('click', () => { ta.value = it().msg; keep.set(`share_msg_${item}`, it().msg); paint(); ta.focus(); });
+    opts.forEach((o) => o.addEventListener('click', () => setItem(o.dataset.item)));
     go.addEventListener('click', () => {
       queue = ORDER.filter((n) => picked.has(n)); done = [];
       if (!queue.length) return;
@@ -2198,19 +2229,19 @@
     next.addEventListener('click', step);
     back.addEventListener('click', () => { steps.hidden = true; compose.hidden = false; note.textContent = ''; paint(); });
     copyBtn.addEventListener('click', () => {
-      copy(LINK).then((ok) => {
-        copyL.textContent = ok ? 'Link copied ✓' : LINK;
+      copy(it().link).then((ok) => {
+        copyL.textContent = ok ? 'Link copied ✓' : it().link;
         setTimeout(() => { copyL.textContent = 'Copy the link'; }, 2400);
       });
     });
     if (navigator.share) {
       nativeBtn.hidden = false;
       nativeBtn.addEventListener('click', () => {
-        navigator.share({ title: 'Jeffrey Epstein Was A CIA Asset', text: msg(), url: LINK }).catch(() => {});
+        navigator.share({ title: item === 'book' ? 'Jeffrey Epstein Was A CIA Asset' : 'Jason Sullivan on Michael Franzese', text: msg(), url: it().link }).catch(() => {});
       });
     }
 
-    const openShare = (which) => {
+    const openShare = (which, what) => {
       if (which && NETS[which]) picked = new Set([which]);   // an icon: just that place, the others one tap away
       else {
         const saved = (keep.get('share_nets') || '').split(',').filter((n) => NETS[n]);
@@ -2218,9 +2249,9 @@
       }
       queue = []; done = [];
       compose.hidden = false; steps.hidden = true; note.textContent = '';
-      paint(); getIg();
+      setItem(what || 'book');
       if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     };
-    $$('[data-share]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openShare(b.dataset.share); }));
+    $$('[data-share]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openShare(b.dataset.share, b.dataset.item); }));
   })();
 })();
