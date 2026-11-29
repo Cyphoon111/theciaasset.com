@@ -2069,6 +2069,18 @@
 
   const yr = $('#year'); if (yr) yr.textContent = String(new Date().getFullYear());
 
+  /* ---------- the interview's view count, from YouTube once a day (Jason, 2026-11-29: "I want this view count to update once
+     daily"): PitchZing reads it from the YouTube Data API daily (youtube.mjs) and serves it here; the card keeps the number
+     written in the page when that answer is missing ---------- */
+  (() => {
+    const el = $('[data-views]');
+    if (!el) return;
+    fetch('https://pitchzing-haro.pitchzing.workers.dev/public/book-site/interview-views')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { const v = Number(j && j.views); if (v > 0) el.textContent = `${v.toLocaleString('en-US')} views`; })
+      .catch(() => {});
+  })();
+
   /* ---------- share the book (Jason, 2026-11-29: "a share button for Facebook, X, Instagram and LinkedIn. By clicking on any
      of these icons that platform would auto-populate an image of the book cover and a short pre-written message the end-user
      could either send as is or adjust/amend and send … share the same message across multiple social media platforms

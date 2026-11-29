@@ -188,14 +188,15 @@
       <a class="btn btn--ghost btn--lg" href="#press">Media &amp; early access</a>
     </div>
     <!-- "As seen on Michael Franzese" (Jason, 2026-11-23: yes to adding it): his launch interview on Franzese's YouTube show,
-         posted 2026-11-19, 258,282 views on 2026-11-23, 341,477 on 2026-11-28 ("340,000+", Jason 2026-11-29: "update the view count");
-         opens in a new tab (site.css asseen) -->
+         posted 2026-11-19, 258,282 views on 2026-11-23, 342,722 on 2026-11-29. Since 2026-11-29 (Jason: "I want this view count to
+         update once daily") site.js puts in YouTube's own count, which PitchZing reads once a day (/public/book-site/interview-views);
+         the number written here shows until then or if that read fails. Opens in a new tab (site.css asseen) -->
     <div class="wrap asseen reveal">
       <a class="asseen__link" href="https://www.youtube.com/watch?v=gXxSB0iCw94" target="_blank" rel="noopener">
         <span class="asseen__k">As seen on</span>
         <span class="asseen__n"><span class="asseen__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.2v9.6l7.6-4.8z"/></svg></span>Michael Franzese</span>
         <span class="asseen__cta">Watch the interview <span aria-hidden="true">→</span></span>
-        <span class="asseen__v">340,000+ views</span>
+        <span class="asseen__v" data-views>342,000+ views</span>
       </a>
       <!-- share the interview (Jason, 2026-11-29: "I would also like visitors to be able to share the interview"): the share
            window with "The interview" picked -->
@@ -979,7 +980,7 @@
   </div>
   <div class="vpop__side">
     <div class="vpop__sidepic">
-      <video class="vpop__sidevid" src="assets/comments-reel.mp4?v=3" poster="assets/comments-reel-poster.jpg?v=3" muted loop playsinline preload="none" width="720" height="1280" disablepictureinpicture disableremoteplayback aria-label="What viewers are saying: comments on Jason Sullivan's interview with Michael Franzese"></video>
+      <video class="vpop__sidevid" src="assets/comments-reel.mp4?v=4" poster="assets/comments-reel-poster.jpg?v=4" muted loop playsinline preload="none" width="720" height="1280" disablepictureinpicture disableremoteplayback aria-label="What viewers are saying: comments on Jason Sullivan's interview with Michael Franzese"></video>
     </div>
     <div class="vpop__ctl">
       <div class="vpop__seek" role="slider" tabindex="0" aria-label="Move through the viewers' comments" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="00:00 of 00:00"><i class="vpop__fill"></i><b class="vpop__knob"></b></div>
@@ -1089,7 +1090,7 @@
   <p class="size__note" id="sizeNote">Measured flat, in inches (±0.5 in). Chest width is measured 1 inch below the armholes; double it for the full chest. Length is from the highest point of the shoulder to the hem. Print width is how wide the design prints across the front of that size (where the two colours differ, the narrower); the photos show size L.</p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=113" defer></script>
+<script src="assets/site.js?v=114" defer></script>
 <script src="assets/merch.js?v=14" defer></script>
 </body>
 </html>
