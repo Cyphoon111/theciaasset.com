@@ -12,6 +12,90 @@
   // the click's target, so the click's place decides: only outside the card's edges.
   const onBackdrop = (dlg, e) => { if (e.target !== dlg) return false; const r = dlg.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
 
+  /* ---------- visitor analytics (Jason, 2026-11-29: "we need to be able to track all website traffic, know how long they were
+     on the main page, did they attempt to purchase a product etc."). Anonymous and first-party: no cookies; the only thing
+     kept in the browser is an opt-out (theciaasset.com/?notrack=1 for the owner's own visits; ?notrack=0 undoes it). Browsers
+     that ask not to be tracked (Global Privacy Control, Do Not Track) and local test copies are left out. Small batches go to
+     PitchZing (siteanalytics.mjs), which keeps no IP address; the owner's report is PitchZing's /owner/site-analytics.
+     Recorded: the visit (where it came from), time the page was on screen and in use, how far down it was read, the sections
+     reached, the buttons and links clicked, windows opened, videos played, shares, and each checkout step with why it stopped. */
+  const track = (() => {
+    const URL_T = 'https://pitchzing-haro.pitchzing.workers.dev/public/book-site/t';
+    let off = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get('notrack') === '1') localStorage.setItem('tca_notrack', '1');
+      if (sp.get('notrack') === '0') localStorage.removeItem('tca_notrack');
+      if (localStorage.getItem('tca_notrack') === '1') off = true;
+    } catch { /* storage blocked: counted as usual */ }
+    if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') off = true;
+    if (off) return () => {};
+    const view = (crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
+    const sp = new URLSearchParams(location.search);
+    const utm = { s: sp.get('utm_source'), m: sp.get('utm_medium'), c: sp.get('utm_campaign') };
+    const queue = [];
+    let first = true;
+    const send = (leaving) => {
+      if (!queue.length) return;
+      const body = JSON.stringify({ v: view, p: location.pathname, u: utm, ...(first ? { r: document.referrer || '' } : {}), e: queue.splice(0, 40) });
+      first = false;
+      try {
+        if (leaving && navigator.sendBeacon && navigator.sendBeacon(URL_T, new Blob([body], { type: 'text/plain' }))) return;
+        fetch(URL_T, { method: 'POST', body, mode: 'no-cors', keepalive: true, headers: { 'content-type': 'text/plain' } }).catch(() => {});
+      } catch { /* never in the visitor's way */ }
+      if (queue.length) send(leaving);
+    };
+    const t = (type, name, value) => { queue.push([type, name == null ? null : String(name).slice(0, 120), value == null ? null : value]); if (queue.length >= 30) send(false); };
+    t('view');
+    setTimeout(() => send(false), 1500);
+    setInterval(() => send(false), 15000);
+    // time on screen and in use: the tab visible and the visitor active in the last 30 s, or a video or recording playing
+    let active = 0, lastAct = Date.now(), lastTick = Date.now(), maxScroll = 0;
+    const act = () => { lastAct = Date.now(); };
+    ['scroll', 'mousemove', 'keydown', 'pointerdown', 'touchstart', 'wheel'].forEach((ev) => addEventListener(ev, act, { passive: true, capture: true }));
+    const playing = () => [...document.querySelectorAll('video, audio')].some((m) => !m.paused && !m.muted);
+    setInterval(() => {
+      const now = Date.now();
+      if (document.visibilityState === 'visible' && (now - lastAct < 30000 || playing())) active += now - lastTick;
+      lastTick = now;
+      const h = document.documentElement, pct = Math.min(100, Math.round((scrollY + innerHeight) * 100 / Math.max(1, h.scrollHeight)));
+      if (pct > maxScroll) maxScroll = pct;
+    }, 1000);
+    const leave = () => { t('leave', null, Math.round(active)); t('scroll', null, maxScroll); send(true); };
+    addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); });
+    addEventListener('pagehide', leave);
+    // the sections reached (a third of one on screen), once each
+    const seenSec = new Set();
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const id = e.target.id; if (e.isIntersecting && id && !seenSec.has(id)) { seenSec.add(id); t('section', id); } }), { threshold: 0.33 });
+      addEventListener('DOMContentLoaded', () => $$('main section[id]').forEach((s) => io.observe(s)));
+      if (document.readyState !== 'loading') $$('main section[id]').forEach((s) => io.observe(s));
+    }
+    // every button and link pressed: its words (never anything typed), and where it was
+    document.addEventListener('click', (e) => {
+      const el = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], summary') : null;
+      if (!el) return;
+      const name = (el.dataset.track || el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) || (el.id ? `#${el.id}` : el.tagName.toLowerCase());
+      const box = el.closest('dialog[id], section[id], header, footer');
+      const where = box ? (box.id || box.tagName.toLowerCase()) : '';
+      t('click', where ? `${where} · ${name}` : name);
+    }, true);
+    // windows opened (the video pop-up, the amount and pre-order windows, the checkout, share, press forms)
+    const openSeen = new WeakSet();
+    const watchDlg = (d) => new MutationObserver(() => { if (d.open && !openSeen.has(d)) { openSeen.add(d); t('window', d.id || d.className); } else if (!d.open) openSeen.delete(d); }).observe(d, { attributes: true, attributeFilter: ['open'] });
+    const dlgs = () => $$('dialog').forEach(watchDlg);
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', dlgs); else dlgs();
+    // videos and recordings started, once each per visit
+    const played = new Set();
+    document.addEventListener('play', (e) => {
+      const m = e.target; if (!(m instanceof HTMLMediaElement)) return;
+      const name = (m.id || m.className || (m.currentSrc || '').split('/').pop().split('?')[0] || 'media').slice(0, 60);
+      if (!played.has(name)) { played.add(name); t('video', name); }
+    }, true);
+    return t;
+  })();
+  const ckLabel = (r) => (r ? `${r.kind || '?'}:${r.product || (r.cart ? 'cart' : '')}` : '?');
+
   /* ---------- a refresh (or Back) opens at the very top: no restored scroll, no leftover #section from the menu ---------- */
   const navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   const fresh = !navEntry || navEntry.type === 'navigate';
@@ -1868,6 +1952,7 @@
   async function openCheckout(req) {
     if (paying) return;
     payReq = req; payQ = null; addrKey = ''; countyZip = ''; payAttempt = newAttempt(); payPress = 0;
+    track('checkout_open', ckLabel(req));
     if ($('#shipCountyRow')) { $('#shipCountyRow').hidden = true; $('#shipCounty').value = ''; }
     const payLabel = $('#payEmail') && $('#payEmail').closest('label'), emailLabel = payLabel && payLabel.querySelector('span');
     if (emailLabel) emailLabel.textContent = req.kind === 'merch' ? 'Email for your order updates and receipt' : 'Email for your copy and receipt';
@@ -1882,13 +1967,13 @@
       if (!r.ok || !q.ok) throw new Error(q.error || 'The checkout did not open. Please try again.');
       payQ = q; showQuote(q);
       if (q.shipping) { addrKey = ''; requote(); }   // an address already filled in (the browser's autofill) is quoted at once
-    } catch (err) { $('#payTitle').textContent = 'Checkout'; msg.textContent = err.message; }
+    } catch (err) { $('#payTitle').textContent = 'Checkout'; msg.textContent = err.message; track('checkout_error', `the total did not load: ${err.message}`); }
     syncGo();
     try {
       await loadSquare();
       if (!sqPayments) sqPayments = window.Square.payments(PAY.applicationId, PAY.locationId);
       if (!sqCard) { sqCard = await sqPayments.card(); await sqCard.attach('#payCard'); }
-    } catch (err) { msg.textContent = (err && err.message) || 'Square’s card field did not load. Please try again.'; }
+    } catch (err) { msg.textContent = (err && err.message) || 'Square’s card field did not load. Please try again.'; track('checkout_error', `the card field did not load: ${msg.textContent}`); }
     syncGo();
   }
   // the thank-you for what was bought
@@ -2015,11 +2100,12 @@
     $('#payForm').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       if (paying || !sqCard || !payQ) return;
+      track('pay_press', ckLabel(payReq));
       if (payQ.shipping) { clearTimeout(addrTimer); await requote(); if (!payQ) return; }   // the total for the address as typed now
       const email = $('#payEmail').value.trim(), givenName = $('#payGiven').value.trim(), familyName = $('#payFamily').value.trim();
       const msg = $('#payMsg'), go = $('#payGo'), q = payQ;
-      if (!$('#payTerms').checked) { msg.textContent = 'Tick the box above to agree to the terms, then press Pay.'; $('#payTerms').closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('#payTerms').focus({ preventScroll: true }); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Enter the email address your copy should go to.'; $('#payEmail').focus(); return; }
+      if (!$('#payTerms').checked) { track('pay_blocked', 'terms box not ticked'); msg.textContent = 'Tick the box above to agree to the terms, then press Pay.'; $('#payTerms').closest('label').scrollIntoView({ block: 'center', behavior: 'smooth' }); $('#payTerms').focus({ preventScroll: true }); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { track('pay_blocked', 'email missing or mistyped'); msg.textContent = 'Enter the email address your copy should go to.'; $('#payEmail').focus(); return; }
       // can the address receive mail (PitchZing emailcheck.mjs; 2026-11-19, a pre-order came in as "…@hotmail.co" and its
       // confirmation went nowhere)? Asked before the card is tokenized, so a typo is fixed before any bank check; when the
       // check cannot be reached the payment goes on (the store refuses an undeliverable address again by itself)
@@ -2027,13 +2113,13 @@
         paying = true; go.disabled = true; go.textContent = 'Checking…';
         const c = await fetch(`${STORE_API}/email-check`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }), signal: AbortSignal.timeout ? AbortSignal.timeout(5000) : undefined }).then((r) => r.json()).catch(() => null);
         paying = false; go.textContent = `Pay ${usd2(q.today)}`; syncGo();
-        if (c && c.ok === false) { emailProblem(c.error, c.suggest); return; }
+        if (c && c.ok === false) { track('pay_blocked', 'email cannot receive mail'); emailProblem(c.error, c.suggest); return; }
         emailOkFor = email.toLowerCase();
       }
       let ship = null;
       if (q.shipping) {
         ship = { name: $('#shipName').value.trim(), line1: $('#shipLine1').value.trim(), line2: $('#shipLine2').value.trim(), city: $('#shipCity').value.trim(), state: $('#shipState').value.trim().toUpperCase(), postal: $('#shipPostal').value.trim() };
-        if (!ship.name || !ship.line1 || !ship.city || !/^[A-Z]{2}$/.test(ship.state) || !/^\d{5}(-\d{4})?$/.test(ship.postal)) { msg.textContent = 'Enter the full US address it ships to: name, street, city, state and ZIP code.'; return; }
+        if (!ship.name || !ship.line1 || !ship.city || !/^[A-Z]{2}$/.test(ship.state) || !/^\d{5}(-\d{4})?$/.test(ship.postal)) { track('pay_blocked', 'shipping address incomplete'); msg.textContent = 'Enter the full US address it ships to: name, street, city, state and ZIP code.'; return; }
       }
       if (!$('#payTerms').checked) { msg.textContent = 'Tick the box to agree to the terms.'; return; }
       paying = true; go.disabled = true; go.textContent = 'Paying…'; msg.textContent = '';
@@ -2049,8 +2135,9 @@
         if (r.status === 400 && j.field === 'email') { emailOkFor = ''; go.textContent = `Pay ${usd2(q.today)}`; emailProblem(j.error, j.emailSuggest || null); return; }
         if (!r.ok || !j.ok) throw new Error(j.error || 'The payment did not go through. Nothing was charged. Please try again.');
         paying = false; payDlg.close();
+        track('paid', ckLabel(payReq), q.today);
         payThanks(payReq, j);
-      } catch (err) { msg.textContent = err.message; go.textContent = `Pay ${usd2((payQ || q).today)}`; }
+      } catch (err) { msg.textContent = err.message; go.textContent = `Pay ${usd2((payQ || q).today)}`; track('pay_error', String(err && err.message || 'unknown').slice(0, 110)); }
       finally { paying = false; syncGo(); }
     });
   }
@@ -2171,6 +2258,7 @@
 
     // opens one place; returns what to tell the visitor
     const openNet = (net) => {
+      track('share', `${item} · ${NETS[net]}`);
       const x = it(), LINK = x.link, text = msg(), withLink = `${text} ${LINK}`;
       if (net === 'x') {
         window.open(`https://x.com/intent/post?text=${enc(text)}&url=${enc(LINK)}`, '_blank', 'noopener');
@@ -2241,6 +2329,7 @@
     next.addEventListener('click', step);
     back.addEventListener('click', () => { steps.hidden = true; compose.hidden = false; note.textContent = ''; paint(); });
     copyBtn.addEventListener('click', () => {
+      track('share', `${item} · copy link`);
       copy(it().link).then((ok) => {
         copyL.textContent = ok ? 'Link copied ✓' : it().link;
         setTimeout(() => { copyL.textContent = 'Copy the link'; }, 2400);
@@ -2249,6 +2338,7 @@
     if (navigator.share) {
       nativeBtn.hidden = false;
       nativeBtn.addEventListener('click', () => {
+        track('share', `${item} · more apps`);
         navigator.share({ title: item === 'book' ? 'Jeffrey Epstein Was A CIA Asset' : 'Jason Sullivan on Michael Franzese', text: msg(), url: it().link }).catch(() => {});
       });
     }
