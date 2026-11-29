@@ -235,7 +235,11 @@
       const show = () => { document.documentElement.classList.remove('gate-ask'); if (!isBack() && !known) human.mount(gateHuman); focusGate(); };
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 1500);
       fetch(KNOWN_URL, { signal: ctl.signal, cache: 'no-store' }).then((r) => r.json())
-        .then((j) => { if (j && j.known) { try { localStorage.setItem('cia_in', '1'); } catch {} document.documentElement.classList.add('gate-back'); } show(); })
+        .then((j) => {
+          // known to PitchZing: straight in, no tap (Jason, 2026-11-29: "make returning visitors go straight to the video")
+          if (j && j.known) { try { localStorage.setItem('cia_in', '1'); } catch {} document.documentElement.classList.add('gate-skip'); document.documentElement.classList.remove('gate-ask'); openGate(); return; }
+          show();
+        })
         .catch(show).finally(() => clearTimeout(tm));
     }
     if (gateEmail) gateEmail.addEventListener('input', () => { gateForm.classList.remove('is-bad'); gateErr.textContent = ''; human.mount(gateHuman); });
@@ -1685,7 +1689,7 @@
       toggle: () => { if (vid.paused || vid.ended) play(); else vid.pause(); },
     });
     playBtn.addEventListener('click', play);
-    vid.addEventListener('click', () => { if (vid.paused || vid.ended) play(); else vid.pause(); });
+    vid.addEventListener('click', () => { if (vid.muted && !vid.paused && vpop.classList.contains('is-muted')) unmute(); else if (vid.paused || vid.ended) play(); else vid.pause(); });
     // the next reel, the moment one ends (registered before paint, so the play button never flashes up in between)
     vid.addEventListener('ended', () => {
       if (reel >= reels.length - 1) return;
@@ -1748,12 +1752,41 @@
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); bar.skip(e.key === 'ArrowLeft' ? -10 : 10); }
       else if ((e.key === ' ' || e.key === 'k' || e.key === 'K') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); bar.toggle(); }
     });
+    // A returning visitor skips the opening screen (boot.js gate-skip, Jason, 2026-11-29: "make returning visitors go straight
+    // to the video"), so the pop-up opens with no tap yet: a browser then lets the interview play only muted. It starts at once,
+    // muted, with a big "Tap for sound" button over it (a tap on the picture does the same). After a tap (the opening screen's
+    // button) the big play button starts it with sound, as before.
+    let heardTap = false;
+    ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => { heardTap = true; }, { capture: true, passive: true }));
+    const hasTap = () => (navigator.userActivation ? navigator.userActivation.hasBeenActive : heardTap);
+    const pic = $('.vpop__pic', vpop);
+    const sound = document.createElement('button');
+    sound.type = 'button'; sound.className = 'vpop__sound'; sound.setAttribute('aria-label', 'Tap for sound');
+    sound.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tap for sound</span>';
+    if (pic) pic.appendChild(sound);
+    const unmute = () => {
+      vid.muted = false; vid.defaultMuted = false; vid.volume = 1;
+      vpop.classList.remove('is-muted');
+      if (vid.paused || vid.ended) play();
+    };
+    sound.addEventListener('click', (e) => { e.stopPropagation(); unmute(); });
+    vid.addEventListener('volumechange', () => { if (!vid.muted) vpop.classList.remove('is-muted'); });
+    const autoplayMuted = () => {
+      vid.muted = true; vid.defaultMuted = true;
+      vpop.classList.add('is-muted');
+      vid.play().then(paint, () => { vpop.classList.remove('is-muted'); paint(); });   // refused: the big play button stays
+    };
     const open = () => {
       if (vpop.open) return;
       quiet.hold();
       vid.preload = 'auto';
       sideHeld = false;
       vpop.showModal();
+      // a returning visitor (no opening screen) gets the video playing at once: with sound when the browser allows it (it has
+      // seen a tap), otherwise muted with "Tap for sound"; a first-time visitor keeps the big play button (sound on)
+      if (document.documentElement.classList.contains('gate-skip') && !saveData && !vid.ended && vid.paused) {
+        if (hasTap()) { vid.muted = false; vid.volume = 1; vid.play().then(paint, autoplayMuted); } else autoplayMuted();
+      }
       if (!saveData) sidePlay();
       document.documentElement.classList.add('is-slam'); setTimeout(() => document.documentElement.classList.remove('is-slam'), 900);   // the page jolts at the hit
       playBtn.focus({ preventScroll: true });

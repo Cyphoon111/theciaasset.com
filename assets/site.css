@@ -906,6 +906,15 @@ html.is-slam #main, html.is-slam .nav { animation: vpopJolt .38s .36s ease-out b
 .vpop__play:hover { transform: translate(-50%, -50%) scale(1.07); box-shadow: 0 0 0 14px rgba(224, 18, 28, .3), 0 20px 44px rgba(0, 0, 0, .55); }
 .vpop__play:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 .vpop.is-playing .vpop__play { opacity: 0; pointer-events: none; }
+/* "Tap for sound" (2026-11-29): a returning visitor goes straight to the video, which a browser lets start only muted; this
+   big button over the picture turns the sound on (site.js autoplayMuted / unmute). Shown only while it plays muted. */
+.vpop__sound { position: absolute; left: 50%; top: clamp(12px, 4%, 24px); z-index: 2; display: none; align-items: center; gap: 10px; padding: 12px 22px 12px 16px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 700 clamp(14px, 1.5vw, 16px)/1 var(--body); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 0 0 8px rgba(224, 18, 28, .24), 0 16px 36px rgba(0, 0, 0, .55); transform: translateX(-50%); cursor: pointer; animation: vpopSound 1.6s ease-in-out infinite; }
+.vpop__sound svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+.vpop__sound:hover { box-shadow: 0 0 0 12px rgba(224, 18, 28, .32), 0 16px 36px rgba(0, 0, 0, .55); }
+.vpop__sound:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.vpop.is-muted.is-playing .vpop__sound { display: inline-flex; }
+@keyframes vpopSound { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .vpop__sound { animation: none; } }
 /* the controls under each picture (Jason, 2026-11-22: "player controls that allow them to forward or reverse"): the timeline
    across the top (drag the white knob or tap anywhere on it), then back 10 s, play/pause, forward 10 s, the time and, under
    the interview, full screen. Always on show, never over the picture. A narrow card (the reel on a phone) drops the time. */
