@@ -69,10 +69,10 @@
     setInterval(() => { if (active - reported >= 5000) { reported = active; t('leave', null, Math.round(active)); t('scroll', null, maxScroll); } }, 30000);
     addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); });
     addEventListener('pagehide', leave);
-    // the sections reached (a third of one on screen), once each
+    // the sections reached (any part crossing the middle of the screen, so a section taller than the screen counts too), once each
     const seenSec = new Set();
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { const id = e.target.id; if (e.isIntersecting && id && !seenSec.has(id)) { seenSec.add(id); t('section', id); } }), { threshold: 0.33 });
+      const io = new IntersectionObserver((es) => es.forEach((e) => { const id = e.target.id; if (e.isIntersecting && id && !seenSec.has(id)) { seenSec.add(id); t('section', id); } }), { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
       addEventListener('DOMContentLoaded', () => $$('main section[id]').forEach((s) => io.observe(s)));
       if (document.readyState !== 'loading') $$('main section[id]').forEach((s) => io.observe(s));
     }
