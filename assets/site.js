@@ -1446,6 +1446,8 @@
       // the Christmas deadline: shown only while PitchZing says orders still arrive for Christmas (christmasBy, null from December 1)
       $$('[data-hc-xmas]').forEach((el) => { el.hidden = !s.christmasBy; });
       if (s.christmasByText) $$('[data-hc-xmasby]').forEach((el) => { el.textContent = s.christmasByText; });
+      // "Need it before Christmas?" in front of the Amazon / Barnes & Noble line (2026-12-02) goes away after Christmas
+      $$('[data-hc-until]').forEach((el) => { el.hidden = Date.now() > Date.parse(el.dataset.hcUntil); });
       $$('[data-hardcover]').forEach((el) => { el.hidden = false; });
       const msg = $('#hcMsg'), go = $('#hcGo'), sum = $('#hcSum');
       // how many copies; no Nevada or county question (Jason, 2026-11-15: "I have NEVER ... gone to purchase a product online and

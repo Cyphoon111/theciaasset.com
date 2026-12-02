@@ -1047,6 +1047,13 @@ html:has(.zoom[open]) { overflow: hidden; }
 .hc__xmas b { color: var(--gold); }
 .hc__xmas[hidden] { display: none; }
 .reqd__sub + .hc__xmas { margin-top: -6px; }
+/* also at Amazon and Barnes & Noble (2026-12-02): under the pre-order button and in the pre-order window, the stores in gold */
+.hc__also { margin: 16px 0 0; padding: 11px 14px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15.5px; line-height: 1.4; border-left: 4px solid var(--gold); }
+.hc__also a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.hc__also a:hover, .hc__also a:focus-visible { color: #fff; }
+.hc__also [hidden] { display: none; }
+.hc__also--win { margin: -6px 0 18px; }
+.hc__xmas:not([hidden]) + .hc__also--win { margin-top: 0; }
 .pkg__tag { display: inline-block; margin-left: 8px; padding: 5px 8px 4px; border-radius: 6px; background: var(--ink); color: var(--gold); font: 700 10.5px/1 var(--mono); letter-spacing: .14em; vertical-align: 5px; }
 .hc__group { display: grid; gap: 8px; }
 .hc__label { margin: 0; font: 700 12px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
@@ -1429,6 +1436,24 @@ html:has(.zoom[open]) { overflow: hidden; }
 .shareb__all { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 700 13px/1 var(--body); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; }
 .shareb__all svg { width: 17px; height: 17px; fill: currentColor; }
 .shareb__all:hover, .shareb__all:focus-visible { background: var(--ink); color: #fff; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(0,0,0,.55); }
+/* Also available on (2026-12-02): white store cards with each store's own logo and the format; hover lifts the card and glows
+   in the store's colour (Jason's UX: "hover glow in the card's colour") */
+.stores { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 18px; }
+.stores__k { font: 700 12px/1 var(--caps); letter-spacing: .26em; text-transform: uppercase; color: var(--gold-ink); }
+.stores__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.stores__i { --c: #232f3e; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 150px; height: 70px; padding: 10px 18px 8px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 8px 20px -16px rgba(0,0,0,.45); transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.stores__i img { display: block; width: auto; height: 26px; max-width: 132px; object-fit: contain; }
+.stores__i--amazon img { height: 30px; margin-bottom: -4px; }
+.stores__i--bn img { height: 17px; margin: 4px 0 5px; }
+.stores__i--bn { --c: #2a5934; }
+.stores__i--spotify { --c: #1ed760; }
+.stores__f { font: 700 10.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #5b5b5b; }
+.stores__i:hover, .stores__i:focus-visible { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 14px 28px -12px var(--c); }
+.stores__i--amazon:hover, .stores__i--amazon:focus-visible { --c: #ff9900; }
+@media (max-width: 520px) {
+  .stores__list { width: 100%; }
+  .stores__i { min-width: 0; flex: 0 1 calc(50% - 5px); height: 64px; padding: 8px 10px 7px; }
+}
 .shareb--foot { margin: 0; gap: 10px 12px; }
 .shareb--foot .shareb__i { width: 40px; height: 40px; }
 .shareb--foot .shareb__i svg { width: 18px; height: 18px; }

@@ -40,7 +40,7 @@
 <link rel="preload" as="image" href="assets/cover.jpg">
 <link rel="preload" as="image" href="assets/jason-federal-court.jpg">
 <meta name="turnstile-sitekey" content="0x4AAAAAAFW8xroLmVpmYKc-">
-<link rel="stylesheet" href="assets/site.css?v=124">
+<link rel="stylesheet" href="assets/site.css?v=125">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theciaasset.com/#website","name":"The CIA Asset","alternateName":["TheCIAAsset.com","Jeffrey Epstein Was A CIA Asset","Jeffrey Epstein Was A CIA Asset by Jason Sullivan"],"url":"https://theciaasset.com/","inLanguage":"en","about":{"@id":"https://theciaasset.com/#book"},"author":{"@type":"Person","name":"Jason Sullivan"}},{"@type":"Book","@id":"https://theciaasset.com/#book","name":"Jeffrey Epstein Was A CIA Asset","alternativeHeadline":"The highly anticipated full story of the intelligence apparatus that made Jeffrey Epstein","description":"Who made Jeffrey Epstein? Following a chain of records from 1964 to 2019, investigator Jason Sullivan documents the covert U.S. intelligence and financial apparatus that spotted, recruited and deployed him.","author":{"@type":"Person","name":"Jason Sullivan","jobTitle":"Chief Investigator","worksFor":{"@type":"Organization","name":"The Ticktin Law Group","url":"https://www.legalbrains.com"}},"genre":"Non-fiction","inLanguage":"en","image":"https://theciaasset.com/assets/cover.jpg","url":"https://theciaasset.com/","mainEntityOfPage":"https://theciaasset.com/","workExample":[{"@type":"Book","@id":"https://theciaasset.com/#hardcover","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/Hardcover","isbn":"9798234309655","numberOfPages":1054,"bookEdition":"First edition","datePublished":"2026-12-15","publisher":{"@type":"Organization","name":"Jason Sullivan"},"author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","availability":"https://schema.org/PreOrder","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#ebook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/EBook","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#audiobook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/AudiobookFormat","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}}]}]}
 </script>
@@ -203,6 +203,19 @@
       <!-- share the interview (Jason, 2026-11-29: "I would also like visitors to be able to share the interview"): the share
            window with "The interview" picked -->
       <button type="button" class="asseen__share" data-share="all" data-item="interview"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-share"/></svg>Share the interview</button>
+    </div>
+    <!-- Also available on (Jason, 2026-12-02: "a little section on the site that shows the logos of the other platforms where the
+         book is available. Amazon, Barnes & Noble, Spotify etc." + "Those logos should link directly to my book page on those
+         platforms"). Each logo opens the book's own page in a new tab: Amazon = the listing with the Kindle and the hardcover
+         (B0HF9N5BN2), Barnes & Noble = the hardcover, Spotify = the audiobook. Logos: the stores' own artwork from Wikimedia
+         Commons (assets/stores/). Add a store here the day its listing goes live (Apple Books, Google Play, …). -->
+    <div class="wrap stores reveal" role="group" aria-label="Also available on">
+      <span class="stores__k">Also available on</span>
+      <span class="stores__list">
+        <a class="stores__i stores__i--amazon" href="https://www.amazon.com/dp/B0HF9N5BN2" target="_blank" rel="noopener" aria-label="Amazon: Kindle and hardcover"><img src="assets/stores/amazon.svg" alt="Amazon" width="603" height="182"><span class="stores__f">Kindle · Hardcover</span></a>
+        <a class="stores__i stores__i--bn" href="https://www.barnesandnoble.com/w/jeffrey-epstein-was-a-cia-asset-jason-sullivan/1152166670" target="_blank" rel="noopener" aria-label="Barnes &amp; Noble: hardcover"><img src="assets/stores/barnes-noble.svg" alt="Barnes &amp; Noble" width="307" height="47"><span class="stores__f">Hardcover</span></a>
+        <a class="stores__i stores__i--spotify" href="https://open.spotify.com/show/7BQolaIAJLn3ScWIwugZ40" target="_blank" rel="noopener" aria-label="Spotify: audiobook"><img src="assets/stores/spotify.svg" alt="Spotify" width="559" height="168"><span class="stores__f">Audiobook</span></a>
+      </span>
     </div>
     <!-- Share the book (Jason, 2026-11-29: "a share button for Facebook, X, Instagram and LinkedIn … auto-populate an image of the
          book cover and a short pre-written message … share the same message across multiple social media platforms"): each icon
@@ -471,6 +484,11 @@
                itself and the ship-by date moves to the later one, both from /public/book-store/hardcover. -->
           <p class="hc__xmas" data-hc-xmas>Order by <b data-hc-xmasby>November 30</b> for delivery before Christmas.</p>
           <button class="btn btn--red btn--lg pkg__buy" type="button" data-hc-open aria-haspopup="dialog">Pre-order the hardcover <span aria-hidden="true">→</span></button>
+          <!-- Also at Amazon and Barnes & Noble (Jason, 2026-12-02: "Yes, add links"): both list the hardcover at $54.99 for release
+               on December 15 (Amazon: Prime, "FREE delivery Tue, Dec 15"), while new orders here ship by January 8, 2027. Amazon's link
+               is its ISBN search (the listing Jason confirmed; no automated Amazon browsing to fetch the product page). "Need it before
+               Christmas?" hides itself after December 25 (site.js data-hc-until). -->
+          <p class="hc__also"><span data-hc-until="2026-12-26T08:00:00Z">Need it before Christmas? </span>The hardcover is also on <a href="https://www.amazon.com/s?k=9798234309655&amp;i=stripbooks" target="_blank" rel="noopener">Amazon</a> and <a href="https://www.barnesandnoble.com/w/jeffrey-epstein-was-a-cia-asset-jason-sullivan/1152166670" target="_blank" rel="noopener">Barnes &amp; Noble</a>: $54.99, released December 15.</p>
         </article>
       </div>
       <div class="preorder__copy preorder__rest">
@@ -861,6 +879,7 @@
   <h2 class="reqd__title" id="hcTitle">Pre-order the hardcover</h2>
   <p class="reqd__sub"><span data-hc-price>$49.99</span> a copy, with its dust jacket. Free shipping in the US. Ships by <span data-hc-shipby>December 15, 2026</span><span data-hc-xmas>, in time for Christmas</span>.</p>
   <p class="hc__xmas" data-hc-xmas>Order by <b data-hc-xmasby>November 30</b> for delivery before Christmas.</p>
+  <p class="hc__also hc__also--win"><span data-hc-until="2026-12-26T08:00:00Z">Need it before Christmas? </span>The hardcover is also on <a href="https://www.amazon.com/s?k=9798234309655&amp;i=stripbooks" target="_blank" rel="noopener">Amazon</a> and <a href="https://www.barnesandnoble.com/w/jeffrey-epstein-was-a-cia-asset-jason-sullivan/1152166670" target="_blank" rel="noopener">Barnes &amp; Noble</a>: $54.99, released December 15.</p>
   <form class="amt__form" id="hcForm" novalidate>
     <div class="hc__group">
       <p class="hc__label" id="hcQtyLabel">Copies</p>
@@ -1092,7 +1111,7 @@
   <p class="size__note" id="sizeNote">Measured flat, in inches (±0.5 in). Chest width is measured 1 inch below the armholes; double it for the full chest. Length is from the highest point of the shoulder to the hem. Print width is how wide the design prints across the front of that size (where the two colours differ, the narrower); the photos show size L.</p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=118" defer></script>
+<script src="assets/site.js?v=119" defer></script>
 <script src="assets/merch.js?v=14" defer></script>
 </body>
 </html>
