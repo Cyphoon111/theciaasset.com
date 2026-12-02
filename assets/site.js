@@ -1743,9 +1743,39 @@
       });
       sidePaint();
     }
+    // the reel's title count (Jason, 2026-12-02: "automatically update both of these numbers on the website each day"): the reel's
+    // title number is blank and this draws the live count over it (filled below from YouTube's daily count), moving exactly as
+    // the reel's own scene moves its title (scene.html renderAt: in from 0.35 s, lifted away 2.35–3.05 s), on the reel's clock.
+    // Until the reel first plays or is moved, its poster (the 2 s frame) is on screen, so the count stands as at 2 s.
+    const count = sideCard && $('.vpop__count', sideCard);
+    let countPaint = null;
+    if (side && count) {
+      const intro = $('.vpop__count-intro', count), big = $('.vpop__count-big', count), pic = $('.vpop__sidepic', sideCard);
+      const clamp01 = (v) => Math.min(1, Math.max(0, v)), seg = (t, a, b) => clamp01((t - a) / (b - a));
+      const inOut = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), easeOut = (p) => 1 - Math.pow(1 - p, 3);
+      let started = false, last = '';
+      ['playing', 'seeked'].forEach((ev) => side.addEventListener(ev, () => { started = true; }));
+      const fit = () => { const w = pic.clientWidth; if (w) count.style.setProperty('--k', String(w / 1080)); };
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(pic);
+      countPaint = () => {
+        if (!window.ResizeObserver) fit();
+        const t = started ? side.currentTime || 0 : 2;
+        const io = inOut(seg(t, 2.35, 3.05)), p = easeOut(seg(t, 0.35, 1.1));
+        const key = `${io.toFixed(3)}|${p.toFixed(3)}`;
+        if (key === last) return;
+        last = key;
+        intro.style.opacity = (1 - io).toFixed(3);
+        intro.style.transform = `translateY(${(-120 * io).toFixed(1)}px)`;
+        intro.style.filter = io > 0.01 ? `blur(${(io * 10).toFixed(1)}px)` : 'none';
+        big.style.opacity = p.toFixed(3);
+        big.style.transform = `translateY(${(60 * (1 - p)).toFixed(1)}px) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+      };
+      ['timeupdate', 'seeked', 'playing'].forEach((ev) => side.addEventListener(ev, countPaint));
+      countPaint();
+    }
     // the timelines move smoothly while the pop-up is open (one frame loop for both, stopped when it closes)
     let raf = 0;
-    const tick = () => { if (mainBar) mainBar.update(); if (sideBar) sideBar.update(); raf = vpop.open ? requestAnimationFrame(tick) : 0; };
+    const tick = () => { if (mainBar) mainBar.update(); if (sideBar) sideBar.update(); if (countPaint) countPaint(); raf = vpop.open ? requestAnimationFrame(tick) : 0; };
     // the keys, in the pop-up: arrows 10 seconds, space or K play/pause (the timeline handles its own keys first)
     vpop.addEventListener('keydown', (e) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -2197,14 +2227,19 @@
   const yr = $('#year'); if (yr) yr.textContent = String(new Date().getFullYear());
 
   /* ---------- the interview's view count, from YouTube once a day (Jason, 2026-11-29: "I want this view count to update once
-     daily"): PitchZing reads it from the YouTube Data API daily (youtube.mjs) and serves it here; the card keeps the number
-     written in the page when that answer is missing ---------- */
+     daily"), and since 2026-12-02 its comment count for the comments reel's title (Jason: "automatically update both of these
+     numbers on the website each day"): PitchZing reads both from the YouTube Data API daily (youtube.mjs) and serves them here;
+     each keeps the number written in the page when that answer is missing ---------- */
   (() => {
-    const el = $('[data-views]');
-    if (!el) return;
+    const el = $('[data-views]'), cm = $('[data-comments]');
+    if (!el && !cm) return;
     fetch('https://pitchzing-haro.pitchzing.workers.dev/public/book-site/interview-views')
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { const v = Number(j && j.views); if (v > 0) el.textContent = `${v.toLocaleString('en-US')} views`; })
+      .then((j) => {
+        const v = Number(j && j.views), c = Number(j && j.comments);
+        if (el && v > 0) el.textContent = `${v.toLocaleString('en-US')} views`;
+        if (cm && c > 0) cm.textContent = c.toLocaleString('en-US');
+      })
       .catch(() => {});
   })();
 

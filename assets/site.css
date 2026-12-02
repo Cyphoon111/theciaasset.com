@@ -868,6 +868,15 @@ dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 .vpop__sidepic { position: relative; aspect-ratio: 9 / 16; }
 /* the video fills its card without lending the card its own 720px width (Safari sized the pop-up by it, 2026-11-21) */
 .vpop__sidevid { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #0b0b0d; }
+/* the reel's title count, live (2026-12-02): the reel's own title layout (its scene.html #intro, 1080×1920) scaled to the card by
+   --k (site.js), with the reel's title text kept for spacing but hidden, so only the number shows, where the reel's number stood.
+   site.js moves it with the reel's clock exactly as the reel moves its title. */
+.vpop__count { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; transform: scale(var(--k, 0)); overflow: hidden; pointer-events: none; color: #fff; text-align: center; text-shadow: none; text-rendering: auto; -webkit-font-smoothing: antialiased; }
+.vpop__count-intro { position: absolute; left: 0; right: 0; top: 560px; opacity: 0; }
+.vpop__count-k { display: block; margin: 0 0 36px; font: 700 26px/1 'JetBrains Mono', monospace; letter-spacing: .32em; text-transform: uppercase; visibility: hidden; }
+.vpop__count-big { margin: 0; font: 400 16px/.95 Anton, Impact, sans-serif; font-feature-settings: normal; text-transform: uppercase; letter-spacing: .01em; }   /* 16px as in the reel: its .01em letter-spacing is reckoned here */
+.vpop__count-num { margin: 0; font-size: 250px; line-height: 1.02; white-space: nowrap; }
+.vpop__count-word { margin: 34px 0 0; font-size: 150px; line-height: 1; letter-spacing: .03em; visibility: hidden; }
 .vpop[open] .vpop__side { animation: vpopSide .75s .5s cubic-bezier(.16, .84, .3, 1) both, vpopHit .7s 1.1s ease-out both; }
 @keyframes vpopSide { 0% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(.94); } 100% { opacity: 1; transform: none; } }
 /* a tall screen (a phone, an iPad held upright): the reel under the interview, centred, the interview at most half the height.
