@@ -579,15 +579,15 @@
                One-time is a purchase at its price, no "From" (Jason: "It's a ONE TIME PURCHASE"): its Buy buttons open Square's
                checkout for exactly that (site.js data-buy; PitchZing names the line "Buy …" and records an order); Monthly stays a
                donation from its minimum, through the amount window. -->
-          <article data-freq="monthly" class="pkg pkg--audio" data-audiobook hidden>
+          <article data-freq="once" class="pkg pkg--audio" data-audiobook hidden>
             <div class="pkg__head">
               <h3 class="pkg__name">The audiobook</h3>
               <p class="pkg__price"><b data-giveaway>From $10</b><span class="pkg__later" data-giveaway>From $19.99 on Nov 4</span><b data-paid hidden data-freq-show="once">$19.99</b><b data-paid hidden data-freq-show="monthly">From $14.99</b><a class="pkg__cancel" data-freq-show="monthly" href="/cancel/">Cancel anytime</a></p>
             </div>
             <div class="pfreq" role="radiogroup" aria-label="The audiobook: one-time or monthly">
               <p class="pfreq__note" id="pfreqNoteAudio">Support the author’s future work.</p>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="once"><b>One-time</b><span>From $19.99 once</span></button>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="monthly" aria-describedby="pfreqNoteAudio"><b>Monthly</b><span>From $14.99 a month</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="once"><b>One-time</b><span>From $19.99 once</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="monthly" aria-describedby="pfreqNoteAudio"><b>Monthly</b><span>From $14.99 a month</span></button>
             </div>
             <p class="pkg__what" id="audiobookWhat">The whole book in the author’s own voice. It plays in your protected copy, chapter by chapter, and keeps your place.</p>
             <!-- A free sample (Jason, 2026-10-27): the first half of the Introduction, fading out mid-sentence (assets/audiobook-sample-soundtrack.mp3 since 2026-10-28, with the soundtrack at level D;
@@ -1129,7 +1129,7 @@
   <p class="size__note" id="sizeNote">Measured flat, in inches (±0.5 in). Chest width is measured 1 inch below the armholes; double it for the full chest. Length is from the highest point of the shoulder to the hem. Print width is how wide the design prints across the front of that size (where the two colours differ, the narrower); the photos show size L.</p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=123" defer></script>
+<script src="assets/site.js?v=124" defer></script>
 <script src="assets/merch.js?v=14" defer></script>
 </body>
 </html>

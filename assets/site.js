@@ -1322,7 +1322,7 @@
   // one-time ebook behind the one switch that stood above the cards). The card's data-freq decides what it shows (site.css).
   // Each visit starts on the choice in the card's own markup: One-time on the ebook and the bundle (Jason, 2026-12-04, asked
   // "Should the ebook and bundle cards start on One-time instead of Monthly?": "Yes, One-time"; before, Monthly on every
-  // visit, Jason, 2026-10-17), Monthly on the audiobook.
+  // visit, Jason, 2026-10-17), and on the audiobook ("Should the audiobook card start on One-time too?": "Yes, audiobook too").
   const freqCards = $$('#preorder article[data-freq]');
   const setFreq = (card, freq) => {
     card.dataset.freq = freq;
