@@ -1319,8 +1319,10 @@
   // (Jason, 2026-10-28): one-time purchases, or monthly, the ebook from $10 and the bundle as a $14.99 subscription.
   // Since 2026-11-23 each digital product's card has its own One-time / Monthly choice, with the price under each (Jason: "make
   // it easier to choose a one-time purchase vs the monthly on each digital product"; a reader in South Africa could not find the
-  // one-time ebook behind the one switch that stood above the cards). The card's data-freq decides what it shows (site.css);
-  // Monthly on every visit, as before (Jason, 2026-10-17).
+  // one-time ebook behind the one switch that stood above the cards). The card's data-freq decides what it shows (site.css).
+  // Each visit starts on the choice in the card's own markup: One-time on the ebook and the bundle (Jason, 2026-12-04, asked
+  // "Should the ebook and bundle cards start on One-time instead of Monthly?": "Yes, One-time"; before, Monthly on every
+  // visit, Jason, 2026-10-17), Monthly on the audiobook.
   const freqCards = $$('#preorder article[data-freq]');
   const setFreq = (card, freq) => {
     card.dataset.freq = freq;
@@ -1337,7 +1339,7 @@
         setFreq(card, next.dataset.pick); next.focus();
       });
     });
-    setFreq(card, 'monthly');
+    setFreq(card, card.dataset.freq === 'once' ? 'once' : 'monthly');
   });
 
   /* ---------- the ebook plus the entire Master Claims document: its amount is chosen here, from $10, one-time or monthly

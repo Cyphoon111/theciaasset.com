@@ -527,15 +527,15 @@
                round button above the tab adds it (site.js [data-addon]): the price shows "+ $10 a month", the Square link gives way
                to the add-on's button (data-buy + data-ask: PitchZing sells the copy, then the thank-you opens the Ask plan's
                checkout, Square taking a purchase or a subscription but not both), and the two-checkout line shows. -->
-          <article data-freq="monthly" class="pkg" data-addon-card>
+          <article data-freq="once" class="pkg" data-addon-card>
             <div class="pkg__head">
               <h3 class="pkg__name">The ebook</h3>
               <p class="pkg__price"><b data-giveaway>From $1</b><span class="pkg__later" data-giveaway data-freq-show="once">$14.99 from Nov 4</span><span class="pkg__later" data-giveaway data-freq-show="monthly">$10 minimum from Nov 4</span><b data-paid hidden data-freq-show="once">$14.99</b><span class="pkg__addon" data-paid hidden data-freq-show="once" data-addon-show>+ $10 a month<small>Ask the Book · <a href="/cancel/">Cancel anytime</a></small></span><b data-paid hidden data-freq-show="monthly">From $10</b><a class="pkg__cancel" data-freq-show="monthly" href="/cancel/">Cancel anytime</a></p>
             </div>
             <div class="pfreq" role="radiogroup" aria-label="The ebook: one-time or monthly">
               <p class="pfreq__note" id="pfreqNoteEbook">Support the author’s future work.</p>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="once"><b>One-time</b><span>$14.99 once</span></button>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="monthly" aria-describedby="pfreqNoteEbook"><b>Monthly</b><span>From $10 a month</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="once"><b>One-time</b><span>$14.99 once</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="monthly" aria-describedby="pfreqNoteEbook"><b>Monthly</b><span>From $10 a month</span></button>
             </div>
             <div class="pkg__row">
               <button class="btn btn--red btn--lg pkg__buy" type="button" data-giveaway data-amount="ebook" aria-haspopup="dialog">Donate &amp; get the ebook <span aria-hidden="true">→</span></button>
@@ -549,15 +549,15 @@
             <p class="pkg__perk pkg__perk--add" data-freq-show="once" data-addon-show data-twostep><b>Two secure Square checkouts:</b> first the ebook, $14.99, then your Ask the Book plan, $10 a month for 20 questions a day. Cancel the plan anytime.</p>
             <p class="pkg__perk pkg__perk--add" data-freq-show="once" data-addon-show data-onestep hidden><b>One secure checkout:</b> $24.99 today, the ebook ($14.99) and your first month of Ask the Book ($10), then $10 a month for 20 questions a day. Cancel the plan anytime; the ebook stays yours.</p>
           </article>
-          <article data-freq="monthly" class="pkg pkg--bundle" data-addon-card>
+          <article data-freq="once" class="pkg pkg--bundle" data-addon-card>
             <div class="pkg__head">
               <h3 class="pkg__name">The ebook plus the entire Master Claims Document</h3>
               <p class="pkg__price"><b data-giveaway>From $10</b><span class="pkg__later" data-giveaway data-freq-show="once">$19.99 from Nov 4</span><span class="pkg__later" data-giveaway data-freq-show="monthly">$14.99 from Nov 4</span><b data-paid hidden data-freq-show="once">$19.99</b><span class="pkg__addon" data-paid hidden data-freq-show="once" data-addon-show>+ $10 a month<small>Ask the Book · <a href="/cancel/">Cancel anytime</a></small></span><b data-paid hidden data-freq-show="monthly">$14.99</b><a class="pkg__cancel" data-freq-show="monthly" href="/cancel/">Cancel anytime</a></p>
             </div>
             <div class="pfreq" role="radiogroup" aria-label="The ebook plus the entire Master Claims Document: one-time or monthly">
               <p class="pfreq__note" id="pfreqNoteBundle">Support the author’s future work.</p>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="once"><b>One-time</b><span>$19.99 once</span></button>
-              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="monthly" aria-describedby="pfreqNoteBundle"><b>Monthly</b><span>$14.99 a month</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="true" data-pick="once"><b>One-time</b><span>$19.99 once</span></button>
+              <button class="pfreq__opt" type="button" role="radio" aria-checked="false" data-pick="monthly" aria-describedby="pfreqNoteBundle"><b>Monthly</b><span>$14.99 a month</span></button>
             </div>
             <div class="pkg__row">
               <button class="btn btn--red btn--lg pkg__buy" type="button" data-giveaway data-amount="bundle" aria-haspopup="dialog">Donate &amp; get both <span aria-hidden="true">→</span></button>
@@ -1129,7 +1129,7 @@
   <p class="size__note" id="sizeNote">Measured flat, in inches (±0.5 in). Chest width is measured 1 inch below the armholes; double it for the full chest. Length is from the highest point of the shoulder to the hem. Print width is how wide the design prints across the front of that size (where the two colours differ, the narrower); the photos show size L.</p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=122" defer></script>
+<script src="assets/site.js?v=123" defer></script>
 <script src="assets/merch.js?v=14" defer></script>
 </body>
 </html>
