@@ -188,6 +188,7 @@
      sent again a few seconds, then minutes later, and on the next visit, until the list confirms it ---------- */
   const SIGNUP_URL = 'https://pitchzing-haro.pitchzing.workers.dev/public/book-site/notify', QKEY = 'cia_signup_queue';
   const KNOWN_URL = 'https://pitchzing-haro.pitchzing.workers.dev/public/book-site/known';
+  const MAILCHECK_URL = 'https://pitchzing-haro.pitchzing.workers.dev/public/book-store/email-check';   // the checkout's own (emailcheck.mjs)
   const readQ = () => { try { const q = JSON.parse(localStorage.getItem(QKEY) || '[]'); return Array.isArray(q) ? q : []; } catch { return []; } };
   const writeQ = (q) => { try { if (q.length) localStorage.setItem(QKEY, JSON.stringify(q.slice(-20))); else localStorage.removeItem(QKEY); } catch {} };
   let mem = [], qTimer = 0, qTry = 0, qBusy = false;
@@ -259,7 +260,45 @@
         })
         .catch(show).finally(() => clearTimeout(tm));
     }
-    if (gateEmail) gateEmail.addEventListener('input', () => { gateForm.classList.remove('is-bad'); gateErr.textContent = ''; human.mount(gateHuman); });
+    // Can the address receive mail? (Jason, 2026-12-04: "We need people to enter a valid email address.") Six of the first 422
+    // sign-ups could not: gmail.con, hotmail.co, yahoo..com, email.vom, example.com and a made-up domain. The checkout's own
+    // check (PitchZing emailcheck.mjs: does the domain have a mail server) is asked while the visitor types, so the tap rarely
+    // waits; at the tap it waits at most 2 s. Only a definite "mail cannot be delivered there" keeps the screen shut, with the
+    // likely fix one tap away. A check that fails, is refused or is slow lets the visitor in: nobody is held at the screen by
+    // our side's trouble (Jason, 2026-12-04: "If they enter their email and submit they must be let in").
+    const looksRight = (s) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s);
+    const mailChecks = new Map();   // address → its check (an answer, or null when it could not be had)
+    const mailCheck = (email) => {
+      const k = email.toLowerCase();
+      if (!mailChecks.has(k)) {
+        const p = fetch(MAILCHECK_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) })
+          .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        mailChecks.set(k, p);
+        p.then((c) => { if (!c) mailChecks.delete(k); });   // no answer: asked again next time
+      }
+      return mailChecks.get(k);
+    };
+    const gateLabel = $('#gateBtnLabel'), gateLabelText = gateLabel ? gateLabel.textContent : '';
+    let checkT = 0, busyT = 0, gateTry = 0, waitingFor = '';
+    const gateBusy = (on) => { clearTimeout(busyT); if (gateLabel) gateLabel.textContent = on ? 'Opening…' : gateLabelText; gateForm.classList.toggle('is-busy', on); };
+    const gateBad = (text, suggest) => {
+      gateForm.classList.add('is-bad');
+      gateErr.textContent = text || 'Please check your email address.';
+      if (!suggest) { gateEmail.focus(); return; }
+      gateErr.textContent = gateErr.textContent.replace(/\s*Did you mean [^?]*\?\s*$/, '');   // the fix is the button, said once
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gate__fix'; b.textContent = `Use ${suggest}`;
+      b.dataset.track = 'gate · use the suggested address';   // the visitor-analytics records a button's words: never an address
+      b.addEventListener('click', () => { gateEmail.value = suggest; gateForm.classList.remove('is-bad'); gateErr.textContent = ''; if (gateForm.requestSubmit) gateForm.requestSubmit(); else gateBtn.click(); });
+      gateErr.append(' ', b);
+      b.focus({ preventScroll: true });   // a phone's keyboard closes, so the fix is in sight
+    };
+    if (gateEmail) gateEmail.addEventListener('input', () => {
+      gateForm.classList.remove('is-bad'); gateErr.textContent = ''; human.mount(gateHuman);
+      gateTry++; waitingFor = ''; gateBusy(false);   // a tap still waiting on its check is set aside: the next tap decides
+      clearTimeout(checkT);
+      const v = gateEmail.value.trim();
+      if (looksRight(v) && v.toLowerCase() !== known.toLowerCase()) checkT = setTimeout(() => mailCheck(v), 500);
+    });
     // The sign-up goes out with the human check's result, whatever it is: the token the box already holds, or one from a
     // check run out of sight after the visitor is in (up to 8 s). It is kept on this device at once, so a visitor who leaves
     // within those seconds is still sent (now, as the page closes, or on the next visit). Without a token PitchZing stores it
@@ -280,22 +319,36 @@
       if (gateOpen) return;
       if (isBack()) { openGate(); return; }   // the tap itself opens the file and lets the shutter sound play
       const email = gateEmail.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
+      if (!looksRight(email)) {
         gateForm.classList.add('is-bad');
         gateErr.textContent = email ? 'Please check your email address.' : 'Please enter your email address to open the file.';
         gateEmail.focus();
         return;
       }
-      // A valid email always opens the file at once, inside the tap (so the sound can play). Jason, 2026-12-04: "If they
-      // enter their email and submit they must be let in. Cloudflare can still run its checks in the background but they
-      // should NOT be keeping visitors out of my website." (Before, the tap waited on the check and a visitor Cloudflare
-      // was unsure of sat on "Checking…" until they ticked a box: 25 of 57 who tapped never got in.)
-      if (email.toLowerCase() !== known.toLowerCase()) {
-        try { localStorage.setItem('cia_email', email); } catch {}
-        signupBehind({ email, role: 'reader', site: 'theciaasset.com', page: location.href, via: 'gate', website: (gateForm.elements.website || {}).value || '' });
-      }
-      try { localStorage.setItem('cia_in', '1'); } catch {}   // the next visit opens straight into the site
-      openGate();
+      // Cloudflare's human check never holds the tap (Jason, 2026-12-04: "If they enter their email and submit they must be
+      // let in. Cloudflare can still run its checks in the background but they should NOT be keeping visitors out of my
+      // website." Before, the tap waited on it and a visitor Cloudflare was unsure of sat on "Checking…" until they ticked a
+      // box). Only the mail check above may, and for 2 s at most. The tap itself has already woken the shutter sound (a
+      // tap anywhere does), so the file opening a moment later still plays it.
+      const letIn = () => {
+        if (email.toLowerCase() !== known.toLowerCase()) {
+          try { localStorage.setItem('cia_email', email); } catch {}
+          signupBehind({ email, role: 'reader', site: 'theciaasset.com', page: location.href, via: 'gate', website: (gateForm.elements.website || {}).value || '' });
+        }
+        try { localStorage.setItem('cia_in', '1'); } catch {}   // the next visit opens straight into the site
+        openGate();
+      };
+      if (email.toLowerCase() === known.toLowerCase()) { letIn(); return; }   // this browser's own address from an earlier visit
+      if (waitingFor === email.toLowerCase()) return;   // a second tap on the same address: the first is still deciding
+      const n = ++gateTry; waitingFor = email.toLowerCase();
+      clearTimeout(checkT);
+      busyT = setTimeout(() => { if (n === gateTry && !gateOpen) gateBusy(true); }, 250);   // only a wait you could notice shows
+      Promise.race([mailCheck(email), new Promise((res) => setTimeout(() => res(null), 2000))]).then((c) => {
+        if (n !== gateTry || gateOpen) return;   // typed again meanwhile, or already in
+        waitingFor = ''; gateBusy(false);
+        if (c && c.ok === false) { gateBad(c.error, c.suggest); return; }
+        letIn();
+      });
     });
   }
   const whenGateOpen = (fn) => { if (gateOpen) fn(); else onGateOpen.push(fn); };
@@ -2210,6 +2263,7 @@
       msg.textContent = text || 'Please check your email address.';
       if (suggest) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'paydlg__fix'; b.textContent = `Use ${suggest}`;
+        b.dataset.track = 'use the suggested address';   // the visitor-analytics records a button's words: never an address
         b.addEventListener('click', () => { box.value = suggest; emailOkFor = ''; msg.textContent = 'Fixed. Press Pay when you are ready.'; box.focus(); });
         msg.append(' ', b);
       }

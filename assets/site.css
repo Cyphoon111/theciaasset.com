@@ -115,6 +115,11 @@ html.gate-ask .gate > * { visibility: hidden; }   /* asking PitchZing whether th
 .human:not(.is-asking) iframe { max-height: 0; }
 .gate__err { min-height: 18px; margin: 10px 0 0; font: 600 13px/1.35 var(--body); color: #ff6b72; }
 .gate__err:empty { min-height: 0; margin: 0; }
+/* an address that cannot receive mail: the likely fix, one tap (Jason, 2026-12-04: "We need people to enter a valid email address.") */
+.gate__fix { display: inline-block; margin: 8px 0 0; padding: 8px 16px; border: 2px solid var(--red); border-radius: 999px; background: #fff; color: var(--red-ink); font: 800 14px/1.25 var(--body); cursor: pointer; overflow-wrap: anywhere; }
+.gate__fix:hover { background: #fdf0f0; }
+.gate__fix:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.gate__form.is-busy .gate__btn { cursor: progress; }
 /* a returning visitor: "Welcome back" and the one button, no email to type (Jason, 2026-10-17) */
 .gate__welcome { display: none; margin: 0 0 16px; font: 700 12px/1.3 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.78); }
 html.gate-back .gate__welcome { display: block; }
