@@ -322,9 +322,10 @@
   // TIME"): while it is up the lens's sound engine is switched off as well (mute: the audio context suspended, and no tap may
   // wake it), and every other open tab of the site goes quiet too (a BroadcastChannel; each tab with the pop-up up repeats
   // its notice every 4 s, and a notice older than 12 s lapses, so a closed or crashed tab cannot keep the others quiet).
+  // `away`: the visitor has scrolled down past the photo (the lens block below sets it; this tab only, other tabs are not told).
   const quiet = {
-    on: false, local: false, remote: new Map(), stop: () => {}, mute: () => {}, unmute: () => {},
-    set() { const on = this.local || this.remote.size > 0; if (on === this.on) return; this.on = on; if (on) { this.stop(); this.mute(); } else this.unmute(); },
+    on: false, local: false, away: false, remote: new Map(), stop: () => {}, mute: () => {}, unmute: () => {},
+    set() { const on = this.local || this.away || this.remote.size > 0; if (on === this.on) return; this.on = on; if (on) { this.stop(); this.mute(); } else this.unmute(); },
     hold() { this.local = true; this.set(); quietSay(true); },
     release() { this.local = false; this.set(); quietSay(false); },
   };
@@ -581,6 +582,22 @@
       else if (snd.ctx && soundOn() && !audioLive() && !quiet.on) snd.ctx.resume().catch(() => {});
     });
     addEventListener('pagehide', silence);
+    // No shutter once the visitor scrolls down past the photo (Jason, 2026-12-04: "when visitors to the website scroll down below
+    // my personal image on the top of the website and get to this area [the Available Now and Media buttons, As seen on, Also
+    // available on, Share the book, On YouTube] that they no longer here the camera snapshots sound effect. They should stop by
+    // this point on the website."). The moment the bottom of the photo rises above the middle of the screen (the rows under it
+    // then fill the lower half), any shot already on its way is cut and the sound engine is switched off, as for the trailer
+    // pop-up (quiet). Scrolling back up brings the sound back. The photo's flashes go on without sound. A page opened at the very
+    // top never counts as scrolled past, so a very tall screen still hears the first burst.
+    const awayCheck = () => {
+      awayCheck.q = 0;
+      const away = scrollY > 0 && frame.getBoundingClientRect().bottom < innerHeight * 0.5;
+      if (away !== quiet.away) { quiet.away = away; quiet.set(); paintSnd(); }
+    };
+    const awayQueue = () => { if (!awayCheck.q) awayCheck.q = requestAnimationFrame(awayCheck); };
+    addEventListener('scroll', awayQueue, { passive: true });
+    addEventListener('resize', awayQueue, { passive: true });
+    awayCheck();
 
     /* geometry */
     let W = 0, H = 0, R = 90, SD = 214, x = 0, y = 0;
