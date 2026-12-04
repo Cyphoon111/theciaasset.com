@@ -163,7 +163,25 @@
       wait();
       if (st.asking && onAsk) onAsk();
     });
-    return { mount, token };
+    // the token a box already holds, or '' (never waits)
+    const ready = (el) => { const st = boxes.get(el); return (st && st.token) || ''; };
+    // a check run out of sight once the visitor is already in (Jason, 2026-12-04): a fresh widget off the screen; its token
+    // if Cloudflare is sure within `ms`, otherwise '' (it never asks for a tick here: nobody would see the box)
+    const behind = (ms = 8000) => new Promise((res) => {
+      if (!TS_KEY) return res('');
+      const el = document.createElement('div');
+      el.setAttribute('aria-hidden', 'true');
+      el.style.cssText = 'position:fixed;left:-10000px;top:0;width:300px;height:70px;overflow:hidden;pointer-events:none';
+      document.body.appendChild(el);
+      let done = false, id = null;
+      const fin = (t) => { if (done) return; done = true; clearTimeout(tm); try { if (id !== null) window.turnstile.remove(id); } catch {} el.remove(); res(t || ''); };
+      const tm = setTimeout(() => fin(''), ms);
+      load().then((ts) => {
+        if (done) return;
+        id = ts.render(el, { sitekey: TS_KEY, appearance: 'interaction-only', action: 'signup', callback: fin, 'error-callback': () => fin(''), 'before-interactive-callback': () => fin('') });
+      }).catch(() => fin(''));
+    });
+    return { mount, token, ready, behind };
   })();
 
   /* ---------- sign-ups are never dropped: one that cannot be sent (no signal, a busy moment) is kept on this device and
@@ -212,7 +230,6 @@
     const focusGate = () => { if (!fine || gateOpen) return; if (isBack()) { if (gateBtn) gateBtn.focus({ preventScroll: true }); } else if (gateEmail) gateEmail.focus({ preventScroll: true }); };
     if (gateEmail) { if (known) gateEmail.value = known; if (!document.documentElement.classList.contains('gate-ask')) focusGate(); }
     const gateHuman = $('#gateHuman');
-    const askTick = () => { gateErr.textContent = 'Please tick the box to confirm you are human.'; };
     if (!known && !isBack() && !document.documentElement.classList.contains('gate-ask')) human.mount(gateHuman);
     // The site opens at the very top (Jason, 2026-10-15): typing in the email box can scroll the page underneath (a phone's
     // keyboard does), and a link may carry a #section; neither survives the opening.
@@ -243,10 +260,24 @@
         .catch(show).finally(() => clearTimeout(tm));
     }
     if (gateEmail) gateEmail.addEventListener('input', () => { gateForm.classList.remove('is-bad'); gateErr.textContent = ''; human.mount(gateHuman); });
-    let checking = false;
-    if (gateForm) gateForm.addEventListener('submit', async (e) => {
+    // The sign-up goes out with the human check's result, whatever it is: the token the box already holds, or one from a
+    // check run out of sight after the visitor is in (up to 8 s). It is kept on this device at once, so a visitor who leaves
+    // within those seconds is still sent (now, as the page closes, or on the next visit). Without a token PitchZing stores it
+    // marked 'unverified' rather than refusing it.
+    const signupBehind = (body) => {
+      const now = human.ready(gateHuman);
+      if (now) { queueSignup({ ...body, human: now }); return; }
+      const q = readQ().filter((b) => b.email.toLowerCase() !== body.email.toLowerCase());
+      q.push({ ...body, human: '' }); mem = q; writeQ(q);
+      let sent = false;
+      const send = (t) => { if (sent) return; sent = true; removeEventListener('pagehide', bye); queueSignup({ ...body, human: t }); };
+      const bye = () => send('');
+      addEventListener('pagehide', bye);
+      human.behind(8000).then(send);
+    };
+    if (gateForm) gateForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (checking) return;
+      if (gateOpen) return;
       if (isBack()) { openGate(); return; }   // the tap itself opens the file and lets the shutter sound play
       const email = gateEmail.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) {
@@ -255,14 +286,13 @@
         gateEmail.focus();
         return;
       }
-      // the file opens at once (inside the tap, so the sound can play); the sign-up is sent alongside it
+      // A valid email always opens the file at once, inside the tap (so the sound can play). Jason, 2026-12-04: "If they
+      // enter their email and submit they must be let in. Cloudflare can still run its checks in the background but they
+      // should NOT be keeping visitors out of my website." (Before, the tap waited on the check and a visitor Cloudflare
+      // was unsure of sat on "Checking…" until they ticked a box: 25 of 57 who tapped never got in.)
       if (email.toLowerCase() !== known.toLowerCase()) {
-        checking = true; gateBtn.disabled = true;
-        const label = $('#gateBtnLabel'), was = label.textContent; label.textContent = 'Checking…';
-        const t = await human.token(gateHuman, 6000, askTick);
-        label.textContent = was; gateBtn.disabled = false; checking = false;
         try { localStorage.setItem('cia_email', email); } catch {}
-        queueSignup({ email, role: 'reader', site: 'theciaasset.com', page: location.href, via: 'gate', human: t, website: (gateForm.elements.website || {}).value || '' });
+        signupBehind({ email, role: 'reader', site: 'theciaasset.com', page: location.href, via: 'gate', website: (gateForm.elements.website || {}).value || '' });
       }
       try { localStorage.setItem('cia_in', '1'); } catch {}   // the next visit opens straight into the site
       openGate();
