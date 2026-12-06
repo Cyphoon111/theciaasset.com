@@ -2548,4 +2548,15 @@
     };
     $$('[data-share]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); openShare(b.dataset.share, b.dataset.item); }));
   })();
+
+  /* ---------- the first screen's "Available now on this site" chips are links to their cards (Jason, 2026-12-06: "These also
+     need to be anchor linked buttons"). The audiobook and hardcover cards stay hidden until their store answers; a chip whose
+     card is not shown yet goes to the store instead of doing nothing. */
+  $$('a.avail__fmt[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const card = $(a.getAttribute('href'));
+    if (card && !card.hidden && card.offsetParent) return;   // its card is on the page: the browser goes there
+    e.preventDefault();
+    const box = $('#preorder');
+    if (box) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }));
 })();

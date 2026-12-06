@@ -188,6 +188,12 @@ html:not(.gate-on) .byline__n::after { animation: underline .9s var(--ease-out) 
 /* Ask the Book powered by AI (2026-12-06): the gold spark and a gold rim */
 .avail__fmt--ask { display: inline-flex; align-items: center; gap: 7px; border-color: color-mix(in srgb, var(--gold) 70%, #fff); }
 .avail__fmt--ask .askcard__spark { width: 14px; height: 14px; margin-top: -2px; }
+/* each chip is a button to its card (2026-12-06): lifts and glows in its colour (red; gold for the hardcover and Ask the Book) */
+a.avail__fmt { --c: var(--red); color: inherit; text-decoration: none; cursor: pointer; box-shadow: 0 6px 14px -12px rgba(0, 0, 0, .55); transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; }
+a.avail__fmt--hc, a.avail__fmt--ask { --c: var(--gold); }
+a.avail__fmt:hover, a.avail__fmt:focus-visible { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent), 0 10px 20px -10px var(--c); outline: none; }
+a.avail__fmt:active { transform: translateY(0); }
+#buy-ebook, #buy-audiobook, #buy-hardcover, #ask-the-book { scroll-margin-top: 90px; }
 @media (max-width: 560px) { .avail { gap: 14px; margin-top: 22px; } .avail__line { font-size: 11.5px; letter-spacing: .14em; gap: 8px 8px; } .avail__fmt { padding: 6px 11px 5px; } .avail__btn { width: 100%; max-width: 380px; } }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 16px; margin-top: clamp(36px, 4vw, 52px); }
 /* "As seen on Michael Franzese" under the buttons (Jason, 2026-11-23): one pill linking to the interview on YouTube; on a phone
