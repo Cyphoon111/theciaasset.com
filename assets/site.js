@@ -2554,6 +2554,9 @@
      card is not shown yet goes to the store instead of doing nothing. */
   $$('a.avail__fmt[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const card = $(a.getAttribute('href'));
+    // Ask the Book lands on the ebook card with Monthly picked (Jason, 2026-12-06: "not only should it anchor to the product
+    // but it should initiate the monthly button upon landing there"): picked before the jump, so it lands on the card as shown
+    if (card && a.dataset.freqGo && card.dataset.freq) setFreq(card, a.dataset.freqGo);
     if (card && !card.hidden && card.offsetParent) return;   // its card is on the page: the browser goes there
     e.preventDefault();
     const box = $('#preorder');
