@@ -40,7 +40,7 @@
 <link rel="preload" as="image" href="assets/cover.jpg">
 <link rel="preload" as="image" href="assets/jason-federal-court.jpg">
 <meta name="turnstile-sitekey" content="0x4AAAAAAFW8xroLmVpmYKc-">
-<link rel="stylesheet" href="assets/site.css?v=128">
+<link rel="stylesheet" href="assets/site.css?v=129">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theciaasset.com/#website","name":"The CIA Asset","alternateName":["TheCIAAsset.com","Jeffrey Epstein Was A CIA Asset","Jeffrey Epstein Was A CIA Asset by Jason Sullivan"],"url":"https://theciaasset.com/","inLanguage":"en","about":{"@id":"https://theciaasset.com/#book"},"author":{"@type":"Person","name":"Jason Sullivan"}},{"@type":"Book","@id":"https://theciaasset.com/#book","name":"Jeffrey Epstein Was A CIA Asset","alternativeHeadline":"The highly anticipated full story of the intelligence apparatus that made Jeffrey Epstein","description":"Who made Jeffrey Epstein? Following a chain of records from 1964 to 2019, investigator Jason Sullivan documents the covert U.S. intelligence and financial apparatus that spotted, recruited and deployed him.","author":{"@type":"Person","name":"Jason Sullivan","jobTitle":"Chief Investigator","worksFor":{"@type":"Organization","name":"The Ticktin Law Group","url":"https://www.legalbrains.com"}},"genre":"Non-fiction","inLanguage":"en","image":"https://theciaasset.com/assets/cover.jpg","url":"https://theciaasset.com/","mainEntityOfPage":"https://theciaasset.com/","workExample":[{"@type":"Book","@id":"https://theciaasset.com/#hardcover","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/Hardcover","isbn":"9798234309655","numberOfPages":1054,"bookEdition":"First edition","datePublished":"2026-12-15","publisher":{"@type":"Organization","name":"Jason Sullivan"},"author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","availability":"https://schema.org/PreOrder","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#ebook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/EBook","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#audiobook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/AudiobookFormat","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}}]}]}
 </script>
@@ -111,6 +111,13 @@
       <h1 class="hero__title reveal"><span class="hero__booktitle">Jeffrey Epstein Was A CIA Asset</span> Who made <span class="red">Jeffrey Epstein?</span></h1>
       <p class="hero__sub reveal">The highly anticipated full story of the intelligence apparatus that spotted, recruited and deployed him, from the investigator who broke the Epstein <span class="nowrap">“missing minute.”</span></p>
       <p class="byline reveal"><span class="byline__rule" aria-hidden="true"></span><span class="byline__k">Written by:</span> <span class="byline__n">Jason Sullivan</span><span class="byline__rule" aria-hidden="true"></span></p>
+      <!-- what can be bought here, on the first screen (Jason, 2026-12-06: "It needs to be crystal clear right out of the gate that
+           the book is available NOW on the website in digital and audiobook format and the hardcover is available on pre-order right
+           now and they need to be able to get right to it"); the button goes to the store's Buy-now rows (#preorder) -->
+      <div class="avail reveal">
+        <p class="avail__line"><b>Available now on this site:</b> <span class="avail__fmt">Ebook</span><i aria-hidden="true">·</i><span class="avail__fmt">Audiobook</span><i aria-hidden="true">·</i><span class="avail__fmt">Hardcover <em>pre-order</em></span></p>
+        <a class="btn btn--red btn--lg avail__btn" href="#preorder" data-track="Buy the book (top of the page)">Buy the book <span aria-hidden="true">→</span></a>
+      </div>
     </div>
 
     <div class="wrap hero__stage">
@@ -476,6 +483,20 @@
         <p class="kicker" data-paid hidden>Available now</p>
         <h2 class="h-display" data-giveaway>Read it <span class="red">first.</span></h2>
         <h2 class="h-display" data-paid hidden>Read it <span class="red">now.</span></h2>
+        <!-- Buy it now: one tap per format, right where "Available Now" and the video's Buy button land (Jason, 2026-12-06: "It needs
+             to be crystal clear right out of the gate that the book is available NOW on the website in digital and audiobook format
+             and the hardcover is available on pre-order right now and they need to be able to get right to it"). A 7-day study had
+             found 23 of 41 phone visitors who reached the store leaving before the first Buy button, 2.6 screens down. Each row is
+             the card's own button (the same attributes, so site.js opens the same checkout): the ebook and the bundle one-time
+             (a[data-own]), the audiobook one-time (data-buy), the hardcover's pre-order window (data-hc-open). The audiobook and
+             hardcover rows show when their cards do (data-audiobook, data-hardcover). The cards below keep every other choice. -->
+        <ul class="getit" aria-label="Buy the book now">
+          <li><a class="getit__opt" data-own="ebook" href="https://square.link/u/Ixh9rcrv" target="_blank" rel="noopener" data-track="Buy now · ebook"><span class="getit__name">The ebook</span><span class="getit__note">Read it today</span><b class="getit__price">$14.99</b><span class="getit__go">Buy <span aria-hidden="true">→</span></span></a></li>
+          <li data-audiobook hidden><button class="getit__opt" type="button" data-buy="audio" data-cents="1999" data-track="Buy now · audiobook">The audiobook<span class="getit__note">Listen today</span><b class="getit__price">$19.99</b><span class="getit__go">Buy <span aria-hidden="true">→</span></span></button></li>
+          <li><a class="getit__opt" data-own="bundle" href="https://square.link/u/aZYSl5PA" target="_blank" rel="noopener" data-track="Buy now · ebook + Master Claims"><span class="getit__name">The ebook + the entire Master Claims Document</span><span class="getit__note">Read it today</span><b class="getit__price">$19.99</b><span class="getit__go">Buy <span aria-hidden="true">→</span></span></a></li>
+          <li data-hardcover hidden><button class="getit__opt getit__opt--hc" type="button" data-hc-open data-track="Buy now · hardcover pre-order">The hardcover<span class="getit__note">Pre-order now · ships by <span data-hc-shipby>January 8, 2027</span></span><b class="getit__price" data-hc-price>$49.99</b><span class="getit__go">Pre-order <span aria-hidden="true">→</span></span></button></li>
+        </ul>
+        <p class="getit__fine">Digital copies are emailed to you shortly after checkout. Secure checkout by Square. Monthly plans and Ask the Book are below.</p>
         <p class="preorder__lead" data-giveaway data-release-text="Until Election Day, November 3, donate any amount from $1 and get the book, or from $10 for the book with the entire Master Claims document. Your copy is emailed to you within minutes.">Until Election Day, November 3, donate any amount from $1 and get the book, or from $10 for the book with the entire Master Claims document. Your copy is emailed to you at release: Tuesday, October 20, 2026, at 8 AM Eastern.</p>
         <p class="preorder__lead" data-paid hidden>The book is out now. Get the ebook, or the ebook with the entire Master Claims document,<span data-audiobook hidden> or the audiobook in the author’s own voice,</span> and start reading today: your copy is emailed to you shortly after checkout.<span data-hardcover hidden> Or pre-order the first-edition hardcover, mailed to you free.</span></p>
       </div>
@@ -1001,6 +1022,11 @@
       <video class="vpop__video" src="https://videos.unleashed.news/theciaasset/franzese-history-opener.mp4" poster="https://videos.unleashed.news/theciaasset/franzese-history-opener.jpg" preload="none" playsinline width="1920" height="1080"
         data-reels='[{"src":"https://videos.unleashed.news/theciaasset/franzese-history-opener.mp4","poster":"https://videos.unleashed.news/theciaasset/franzese-history-opener.jpg","label":"the interview"},{"src":"assets/trailer.mp4?v=4","poster":"assets/trailer-poster.jpg?v=3","label":"the book&#39;s trailer"}]'></video>
       <button class="vpop__play" type="button" aria-label="Play the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+      <!-- Buy the book, over the video (Jason, 2026-12-06: "place a functional buy the book button right over the pop-up video
+           they can click which would take them straight to the purchase area… they can click and go purchase which would end the
+           video and take them straight to purchase the book"): site.js closes the pop-up (the video stops) and jumps to the
+           store's Buy-now rows -->
+      <a class="vpop__buy" href="#preorder" data-track="Buy the book (video)"><span class="vpop__buy-t">Buy the book now</span><span class="vpop__buy-s">Ebook · Audiobook · Hardcover pre-order</span><span class="vpop__buy-a" aria-hidden="true">→</span></a>
     </div>
     <div class="vpop__ctl">
       <div class="vpop__seek" role="slider" tabindex="0" aria-label="Move through the interview" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="00:00 of 00:00"><i class="vpop__fill"></i><b class="vpop__knob"></b></div>
@@ -1129,7 +1155,7 @@
   <p class="size__note" id="sizeNote">Measured flat, in inches (±0.5 in). Chest width is measured 1 inch below the armholes; double it for the full chest. Length is from the highest point of the shoulder to the hem. Print width is how wide the design prints across the front of that size (where the two colours differ, the narrower); the photos show size L.</p>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=125" defer></script>
+<script src="assets/site.js?v=126" defer></script>
 <script src="assets/merch.js?v=14" defer></script>
 </body>
 </html>

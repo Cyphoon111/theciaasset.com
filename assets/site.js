@@ -1930,6 +1930,20 @@
     vpop.addEventListener('close', () => { vid.pause(); if (side) side.pause(); if (raf) { cancelAnimationFrame(raf); raf = 0; } quiet.release(); trailer.close(); });   // the lens starts now (trailer)
     $('.vpop__x', vpop).addEventListener('click', () => vpop.close());
     vpop.addEventListener('click', (e) => { if (onBackdrop(vpop, e)) vpop.close(); });   // the dimmed backdrop
+    // "Buy the book now" over the video (Jason, 2026-12-06: "take them straight to the purchase area… end the video and take
+    // them straight to purchase the book"): the pop-up closes (its video stops, as with ×) and the page jumps to the store's
+    // Buy-now rows at once, not smoothly, so the visitor lands there in the same instant and the photo's shutter (it wakes when
+    // the pop-up closes) is already scrolled past
+    const vbuy = $('.vpop__buy', vpop);
+    if (vbuy) vbuy.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      vpop.close();
+      const box = $('#preorder'), root = document.documentElement;
+      if (!box) return;
+      root.style.scrollBehavior = 'auto';
+      box.scrollIntoView({ block: 'start' });
+      root.style.removeProperty('scroll-behavior');
+    });
     const showWhenFree = () => {
       const busy = $$('dialog[open]').find((d) => d !== vpop);
       if (busy) busy.addEventListener('close', () => setTimeout(showWhenFree, 1500), { once: true }); else open();

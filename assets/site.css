@@ -178,6 +178,14 @@ html:not(.gate-on) .byline__n::after { animation: underline .9s var(--ease-out) 
 .hero__stage { position: relative; display: grid; grid-template-columns: auto auto; justify-content: center; gap: clamp(36px, 5.5vw, 96px); align-items: center; margin-top: clamp(26px, 2.8vw, 40px); }
 .hero__stage .hero__book { width: calc(var(--stage-h) * .6); }
 .hero__stage .lens { width: calc(var(--stage-h) * 1180 / 1364); }
+/* available now, on the first screen (Jason, 2026-12-06): what this site sells, and the way to it */
+.avail { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 26px auto 0; }
+.avail__line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 0; font: 700 13px/1.35 var(--caps); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.avail__line b { flex-basis: 100%; text-align: center; color: var(--red); font-weight: 700; }
+.avail__line i { display: none; }   /* the formats show as chips, so the dots between them hide */
+.avail__fmt { padding: 7px 13px 6px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; white-space: nowrap; }
+.avail__fmt em { font-style: normal; color: var(--gold-ink); }
+@media (max-width: 560px) { .avail { gap: 14px; margin-top: 22px; } .avail__line { font-size: 11.5px; letter-spacing: .14em; gap: 8px 8px; } .avail__fmt { padding: 6px 11px 5px; } .avail__btn { width: 100%; max-width: 380px; } }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 16px; margin-top: clamp(36px, 4vw, 52px); }
 /* "As seen on Michael Franzese" under the buttons (Jason, 2026-11-23): one pill linking to the interview on YouTube; on a phone
    it wraps to two centred lines. Hover: a glow in its own red. */
@@ -593,6 +601,27 @@ a.unl:hover, a.unl:focus-visible { color: var(--red); text-decoration-color: var
   .preorder__cover { margin-top: 34px; }
 }
 .preorder__lead { margin: 18px 0 0; max-width: 520px; font-size: 18px; color: var(--ink-2); }
+/* Buy it now, one row per format, at the top of the store (Jason, 2026-12-06: "they need to be able to get right to it"); each
+   row is a whole tap target; the hover glow takes the row's colour (red, the hardcover gold) */
+.getit { display: grid; gap: 10px; max-width: 560px; margin: 24px 0 0; padding: 0; list-style: none; }
+.getit li[hidden] { display: none; }
+.getit__opt { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "name price go" "note price go"; align-items: center; gap: 3px 16px; width: 100%; margin: 0; padding: 14px 14px 14px 18px; border: 1.5px solid var(--line); border-left: 5px solid var(--red); border-radius: 12px; background: #fff; color: var(--ink); font: 800 16.5px/1.25 var(--body); text-align: left; text-decoration: none; cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.getit__name { grid-area: name; }
+.getit__note { grid-area: note; font: 600 13px/1.35 var(--body); color: var(--muted); }
+.getit__price { grid-area: price; font: 400 28px/1 var(--display); color: var(--red); white-space: nowrap; }
+.getit__go { grid-area: go; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--red); color: #fff; font: 700 12.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: background .2s; }
+.getit__opt:hover, .getit__opt:focus-visible { border-color: var(--red); box-shadow: 0 14px 30px -14px var(--red-glow); transform: translateY(-1px); outline: none; }
+.getit__opt:hover .getit__go, .getit__opt:focus-visible .getit__go { background: var(--red-ink); }
+.getit__opt--hc { border-left-color: var(--gold); }
+.getit__opt--hc .getit__price { color: var(--ink); }
+.getit__opt--hc:hover, .getit__opt--hc:focus-visible { border-color: var(--gold); box-shadow: 0 14px 30px -14px rgba(201, 162, 75, .55); }
+.getit__fine { max-width: 560px; margin: 12px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 560px) {
+  /* a phone: name and price on top, the note under them, and the Buy button the row's full width */
+  .getit__opt { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name price" "note note" "go go"; gap: 4px 12px; padding: 13px 13px 13px 15px; font-size: 15.5px; }
+  .getit__price { justify-self: end; align-self: start; font-size: 25px; }
+  .getit__go { justify-content: center; height: 40px; margin-top: 8px; font-size: 12.5px; }
+}
 .preorder__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 26px 0 24px; }
 .preorder__now { font: 400 clamp(54px, 6vw, 76px)/1 var(--display); color: var(--red); }
 .preorder__was { font: 400 28px/1 var(--display); color: var(--muted); text-decoration-thickness: 2px; }
@@ -927,6 +956,17 @@ html.is-slam #main, html.is-slam .nav { animation: vpopJolt .38s .36s ease-out b
 .vpop__sound:hover { box-shadow: 0 0 0 12px rgba(224, 18, 28, .32), 0 16px 36px rgba(0, 0, 0, .55); }
 .vpop__sound:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 .vpop.is-muted.is-playing .vpop__sound { display: inline-flex; }
+/* Buy the book now, over the video (Jason, 2026-12-06): low and centred, clear of "Tap for sound" (top) and the play button
+   (centre); a slow red pulse draws the eye; it closes the pop-up and jumps to the store (site.js) */
+.vpop__buy { position: absolute; left: 50%; bottom: clamp(10px, 4.5%, 24px); z-index: 2; display: inline-flex; align-items: center; gap: 4px 12px; padding: 13px 20px 13px 24px; border-radius: 999px; background: var(--red); color: #fff; text-decoration: none; white-space: nowrap; transform: translateX(-50%); box-shadow: 0 14px 34px rgba(0, 0, 0, .55); animation: vbuyPulse 2.4s ease-out infinite; }
+.vpop__buy-t { font: 800 clamp(14px, 1.45vw, 18px)/1 var(--body); letter-spacing: .08em; text-transform: uppercase; }
+.vpop__buy-s { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .45); font: 600 clamp(11px, 1vw, 13px)/1 var(--body); letter-spacing: .03em; }
+.vpop__buy-a { font: 700 18px/1 var(--body); }
+.vpop__buy:hover { background: var(--red-ink); }
+.vpop__buy:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@keyframes vbuyPulse { 0% { box-shadow: 0 0 0 0 rgba(224, 18, 28, .6), 0 14px 34px rgba(0, 0, 0, .55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(224, 18, 28, 0), 0 14px 34px rgba(0, 0, 0, .55); } }
+@media (max-width: 760px) { .vpop__buy { gap: 8px; padding: 10px 16px 10px 18px; } .vpop__buy-s { display: none; } }
+@media (prefers-reduced-motion: reduce) { .vpop__buy { animation: none; } }
 @keyframes vpopSound { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
 @media (prefers-reduced-motion: reduce) { .vpop__sound { animation: none; } }
 /* the controls under each picture (Jason, 2026-11-22: "player controls that allow them to forward or reverse"): the timeline
