@@ -1378,6 +1378,10 @@
   // visit, Jason, 2026-10-17), and on the audiobook ("Should the audiobook card start on One-time too?": "Yes, audiobook too").
   const freqCards = $$('#preorder article[data-freq]');
   const setFreq = (card, freq) => {
+    // a change of plan clears the card's Ask the Book add-on, so One-time always comes up as the plain book: the add-on is
+    // ticked only by its own round button, never carried over (Jason, 2026-12-06: "then I clicked on the One Time button and
+    // the ask the book radio button is still selected")
+    if (card.dataset.freq && card.dataset.freq !== freq) $$('[data-addon]', card).forEach((cb) => { cb.checked = false; card.removeAttribute('data-addon-on'); });
     card.dataset.freq = freq;
     $$('.pfreq__opt', card).forEach((o) => o.setAttribute('aria-checked', String(o.dataset.pick === freq)));
   };
