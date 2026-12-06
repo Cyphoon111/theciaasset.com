@@ -185,6 +185,9 @@ html:not(.gate-on) .byline__n::after { animation: underline .9s var(--ease-out) 
 .avail__line i { display: none; }   /* the formats show as chips, so the dots between them hide */
 .avail__fmt { padding: 7px 13px 6px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; white-space: nowrap; }
 .avail__fmt em { font-style: normal; color: var(--gold-ink); }
+/* Ask the Book powered by AI (2026-12-06): the gold spark and a gold rim */
+.avail__fmt--ask { display: inline-flex; align-items: center; gap: 7px; border-color: color-mix(in srgb, var(--gold) 70%, #fff); }
+.avail__fmt--ask .askcard__spark { width: 14px; height: 14px; margin-top: -2px; }
 @media (max-width: 560px) { .avail { gap: 14px; margin-top: 22px; } .avail__line { font-size: 11.5px; letter-spacing: .14em; gap: 8px 8px; } .avail__fmt { padding: 6px 11px 5px; } .avail__btn { width: 100%; max-width: 380px; } }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 16px; margin-top: clamp(36px, 4vw, 52px); }
 /* "As seen on Michael Franzese" under the buttons (Jason, 2026-11-23): one pill linking to the interview on YouTube; on a phone
@@ -644,12 +647,27 @@ a.unl:hover, a.unl:focus-visible { color: var(--red); text-decoration-color: var
 .pfreq__opt[aria-checked="true"] span { color: #e8e8ec; }
 .pfreq__opt:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 @media (max-width: 560px) { .pfreq__opt { padding: 9px 12px; } .pfreq__opt b { font-size: 12px; } .pfreq__opt span { font-size: 13.5px; } }
+/* Monthly: "AI Ask the Book included" on the button itself (2026-12-06), gold with the Ask spark */
+.pfreq__opt .pfreq__ask { display: flex; align-items: flex-start; gap: 5px; margin-top: 2px; font: 800 13px/1.25 var(--body); color: var(--gold-ink); }
+.pfreq__opt .pfreq__ask span { font: inherit; color: inherit; }
+.pfreq__opt .pfreq__ask .askcard__spark { width: 14px; height: 14px; margin-top: 1px; }
+.pfreq__opt[aria-checked="true"] .pfreq__ask { color: var(--gold); }
+@media (max-width: 560px) { .pfreq__opt .pfreq__ask { font-size: 12.5px; } .pfreq__opt .pfreq__ask .askcard__spark { width: 13px; height: 13px; } }
 /* above each Monthly button (Jason, 2026-11-23): "Support the author's future work." The line sits over the right-hand column, the
    two buttons on the row under it */
 .pfreq__note { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 -2px; font: 700 13px/1.3 var(--body); color: var(--gold-ink); }
 .pfreq__opt[data-pick="once"] { grid-column: 1; grid-row: 2; }
 .pfreq__opt[data-pick="monthly"] { grid-column: 2; grid-row: 2; }
 @media (max-width: 560px) { .pfreq__note { font-size: 12.5px; } }
+/* phones (2026-12-06): the two buttons are ~110px wide side by side, too narrow for "AI Ask the Book included", so they stack
+   full width: One-time, then the note, then Monthly with its perk on one line */
+@media (max-width: 440px) {
+  .pfreq { grid-template-columns: 1fr; gap: 8px; }
+  .pfreq__opt { min-height: 0; }
+  .pfreq__opt[data-pick="once"] { grid-column: 1; grid-row: 1; }
+  .pfreq__note { grid-column: 1; grid-row: 2; margin: 4px 0 -2px; }
+  .pfreq__opt[data-pick="monthly"] { grid-column: 1; grid-row: 3; }
+}
 /* one-time / monthly switch above the packages (one-time on every visit) */
 .freq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 24px 0 0; }
 .freq-line { display: inline-flex; align-items: center; gap: 8px; }
