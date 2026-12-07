@@ -1531,6 +1531,8 @@ html:has(.zoom[open]) { overflow: hidden; }
 .stores__i--bn { --c: #2a5934; }
 .stores__i--bookshop img { height: 22px; margin: 2px 0 2px; }
 .stores__i--bookshop { --c: #573ba3; }
+.stores__i--booktopia img { height: 25px; margin: 1px 0 0; }
+.stores__i--booktopia { --c: #2b6a45; }
 .stores__i--spotify { --c: #1ed760; }
 .stores__f { font: 700 10.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #5b5b5b; }
 .stores__i:hover, .stores__i:focus-visible { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 14px 28px -12px var(--c); }
