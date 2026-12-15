@@ -1976,8 +1976,8 @@
     if (Date.now() >= RELEASE_AT) $('#thanksWhen').textContent = 'shortly';   // Jason, 2026-11-15: "shortly", not "within a minute"
     // the hardcover pre-order (2026-11-13): a printed book on its way, not a reader link
     if (donatedFor === 'hardcover') {
-      $('#thanksTitle').textContent = 'Thank you for your pre-order.';
-      $('#thanksSent').textContent = 'Your first-edition hardcover is reserved. Your confirmation is on its way to the email you used at checkout.';
+      $('#thanksTitle').textContent = 'Thank you for your order.';
+      $('#thanksSent').textContent = 'Your first-edition hardcover is ordered. Your confirmation is on its way to the email you used at checkout.';
       $('#thanksHow').textContent = 'It will be printed and mailed to the address you entered, by the ship-by date in your confirmation.';
     }
     // tell the book store to look at Square now, so the copy is emailed within seconds (bookstore.mjs ping; it reads
@@ -2206,8 +2206,8 @@
       if (m.statusUrl && openBox && openA) { openA.innerHTML = 'View your order <span aria-hidden="true">→</span>'; openA.href = m.statusUrl; openA.hidden = false; $('#thanksWait').hidden = true; openBox.hidden = false; }
       document.dispatchEvent(new CustomEvent('tca:merch-paid', { detail: { number: m.number || null } }));
     } else if (req.kind === 'hardcover') {
-      $('#thanksTitle').textContent = 'Thank you for your pre-order.';
-      $('#thanksSent').textContent = 'Your first-edition hardcover is reserved. Your confirmation is on its way to the email you used at checkout.';
+      $('#thanksTitle').textContent = 'Thank you for your order.';
+      $('#thanksSent').textContent = 'Your first-edition hardcover is ordered. Your confirmation is on its way to the email you used at checkout.';
       $('#thanksHow').textContent = 'It will be printed and mailed to the address you entered, by the ship-by date in your confirmation.';
     } else {
       $('#thanksTitle').textContent = req.kind === 'monthly' ? (req.product === 'bundle' ? 'Thank you for subscribing.' : 'Thank you for your donation.') : 'Thank you for your order.';
