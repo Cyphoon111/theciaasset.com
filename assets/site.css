@@ -1542,6 +1542,10 @@ html:has(.zoom[open]) { overflow: hidden; }
 .stores__i--blackwells img { height: 19px; margin: 3px 0 4px; }
 .stores__i--blackwells { --c: #1f325b; }
 .stores__i--spotify { --c: #1ed760; }
+.stores__i--kobo img { height: 21px; margin: 3px 0 2px; }
+.stores__i--kobo { --c: #c0272d; }
+.stores__i--librofm img { height: 42px; margin: -8px 0 -8px; }
+.stores__i--librofm { --c: #4cbebc; }
 .stores__f { font: 700 10.5px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #5b5b5b; }
 .stores__i:hover, .stores__i:focus-visible { border-color: var(--c); transform: translateY(-2px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), 0 14px 28px -12px var(--c); }
 .stores__i--amazon:hover, .stores__i--amazon:focus-visible { --c: #ff9900; }
