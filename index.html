@@ -40,7 +40,7 @@
 <link rel="preload" as="image" href="assets/cover.jpg">
 <link rel="preload" as="image" href="assets/jason-federal-court.jpg">
 <meta name="turnstile-sitekey" content="0x4AAAAAAFW8xroLmVpmYKc-">
-<link rel="stylesheet" href="assets/site.css?v=138">
+<link rel="stylesheet" href="assets/site.css?v=139">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theciaasset.com/#website","name":"The CIA Asset","alternateName":["TheCIAAsset.com","Jeffrey Epstein Was A CIA Asset","Jeffrey Epstein Was A CIA Asset by Jason Sullivan"],"url":"https://theciaasset.com/","inLanguage":"en","about":{"@id":"https://theciaasset.com/#book"},"author":{"@type":"Person","name":"Jason Sullivan"}},{"@type":"Book","@id":"https://theciaasset.com/#book","name":"Jeffrey Epstein Was A CIA Asset","alternativeHeadline":"The highly anticipated full story of the intelligence apparatus that made Jeffrey Epstein","description":"Who made Jeffrey Epstein? Following a chain of records from 1964 to 2019, investigator Jason Sullivan documents the covert U.S. intelligence and financial apparatus that spotted, recruited and deployed him.","author":{"@type":"Person","name":"Jason Sullivan","jobTitle":"Chief Investigator","worksFor":{"@type":"Organization","name":"The Ticktin Law Group","url":"https://www.legalbrains.com"}},"genre":"Non-fiction","inLanguage":"en","image":"https://theciaasset.com/assets/cover.jpg","url":"https://theciaasset.com/","mainEntityOfPage":"https://theciaasset.com/","workExample":[{"@type":"Book","@id":"https://theciaasset.com/#hardcover","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/Hardcover","isbn":"9798234309655","numberOfPages":1054,"bookEdition":"First edition","datePublished":"2026-12-15","publisher":{"@type":"Organization","name":"Jason Sullivan"},"author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"49.99","priceCurrency":"USD","availability":"https://schema.org/MadeToOrder","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#ebook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/EBook","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"14.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}},{"@type":"Book","@id":"https://theciaasset.com/#audiobook","name":"Jeffrey Epstein Was A CIA Asset","bookFormat":"https://schema.org/AudiobookFormat","author":{"@type":"Person","name":"Jason Sullivan"},"offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://theciaasset.com/"}}]}]}
 </script>
@@ -77,6 +77,19 @@
       <p class="gate__fine" id="gateFine">We will use it only to send you news about the book.</p>
       <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
     </form>
+    <!-- buying without an email (Jason, 2026-12-16: "Many people leave this page without entering their email for whatever
+         reason. So let's make it clear to them they can also buy the book on Amazon, Barnes & Noble and the audiobook on
+         Spotify. Include all three logo and hyperlink them to my book page on their platforms"). The same links and logos as
+         the store row (#stores); each opens in a new tab, so the opening screen stays. Not shown to a returning visitor
+         (one button, html.gate-back). -->
+    <div class="gate__buy">
+      <p class="gate__or">Rather not share your email? Get the book here</p>
+      <div class="gate__stores">
+        <a class="gate__store gate__store--amazon" href="https://www.amazon.com/dp/B0HF9N5BN2" target="_blank" rel="noopener" aria-label="Amazon: Kindle and hardcover"><img src="assets/stores/amazon.svg" alt="Amazon" width="603" height="182"><span>Kindle · Hardcover</span></a>
+        <a class="gate__store gate__store--bn" href="https://www.barnesandnoble.com/w/jeffrey-epstein-was-a-cia-asset-jason-sullivan/1152166670" target="_blank" rel="noopener" aria-label="Barnes &amp; Noble: hardcover"><img src="assets/stores/barnes-noble.svg" alt="Barnes &amp; Noble" width="307" height="47"><span>Hardcover</span></a>
+        <a class="gate__store gate__store--spotify" href="https://open.spotify.com/show/7BQolaIAJLn3ScWIwugZ40" target="_blank" rel="noopener" aria-label="Spotify: audiobook"><img src="assets/stores/spotify.svg" alt="Spotify" width="559" height="168"><span>Audiobook</span></a>
+      </div>
+    </div>
     <p class="gate__hint">Sound on</p>
   </div>
 </div>

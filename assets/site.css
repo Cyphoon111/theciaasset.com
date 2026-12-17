@@ -83,7 +83,7 @@ html.gate-ask .gate > * { visibility: hidden; }   /* asking PitchZing whether th
    button) than for a new one (the email form) */
 @media (max-width: 899px) {
   html.gate-on .gate { flex-direction: column; padding: 16px; }
-  .gate__book { width: clamp(96px, calc((100vh - 555px) / 1.5), min(220px, 58vw)); width: clamp(96px, calc((100svh - 555px) / 1.5), min(220px, 58vw)); margin: 0 0 14px; }
+  .gate__book { width: clamp(96px, calc((100vh - 600px) / 1.5), min(220px, 58vw)); width: clamp(96px, calc((100svh - 600px) / 1.5), min(220px, 58vw)); margin: 0 0 14px; }   /* 600: the form and, since 2026-12-16, the store logos under it */
   html.gate-back .gate__book { width: clamp(120px, calc((100vh - 440px) / 1.5), min(270px, 66vw)); width: clamp(120px, calc((100svh - 440px) / 1.5), min(270px, 66vw)); }
   .gate__book .book { --t: 18px; }
   .gate__book .book__spine span, .gate__book .book__spine em { display: none; }
@@ -92,6 +92,10 @@ html.gate-ask .gate > * { visibility: hidden; }   /* asking PitchZing whether th
 }
 @media (max-width: 899px) and (max-height: 680px) { .gate .gate__book { display: none; } html.gate-back .gate .gate__book { display: block; } }
 @media (max-width: 899px) and (max-height: 610px) { html.gate-back .gate .gate__book { display: none; } }
+/* a new visitor's screen holds the store logos too (2026-12-16): the book gives way below 740 px, and a short phone tightens the gaps */
+@media (max-width: 899px) and (max-height: 740px) { html:not(.gate-back) .gate .gate__book { display: none; } }
+@media (max-width: 899px) and (max-height: 600px) { .gate .gate__by { margin: 12px 0 20px; } .gate .gate__tag { margin-bottom: 10px; } .gate .gate__buy { margin-top: 14px; } .gate .gate__or { margin-bottom: 8px; } .gate .gate__hint { margin-top: 10px; } }
+@media (min-width: 900px) and (max-height: 660px) { .gate .gate__tag { margin-bottom: 12px; } .gate .gate__by { margin: 14px 0 22px; } .gate .gate__buy { margin-top: 16px; } }
 .gate__tag { display: inline-block; margin: 0 0 22px; padding: 9px 18px 7px; border: 3px solid var(--red); border-radius: 4px; color: var(--red); font: 400 clamp(20px, 2.8vw, 30px)/1 var(--stencil); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-6deg); }
 .gate__file { margin: 0 0 16px; font: 700 12px/1 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .gate__title { margin: 0; font: 400 clamp(44px, 7.2vw, 104px)/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; }
@@ -128,6 +132,28 @@ html.gate-back .gate__row { justify-content: center; padding: 0; border: 0; back
 html.gate-back .gate__row .gate__btn { height: 64px; padding: 0 34px; }
 .gate__fine { margin: 12px 0 0; font: 400 13px/1.4 var(--body); color: rgba(255,255,255,.5); }
 .gate__hint { margin: 16px 0 0; font: 600 11px/1 var(--mono); letter-spacing: .26em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+/* the stores, for a visitor who would rather not give an email (Jason, 2026-12-16): Amazon, Barnes & Noble, Spotify on white
+   plates (each logo on its own light background), under the form; a returning visitor (one button) does not see them */
+.gate__buy { margin: 22px auto 0; max-width: 560px; }
+.gate__or { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; font: 700 11px/1.3 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+.gate__or::before, .gate__or::after { content: ''; flex: 1 1 0; min-width: 16px; height: 1px; background: rgba(255,255,255,.2); }
+.gate__stores { display: flex; justify-content: center; gap: 10px; }
+.gate__store { --c: #ff9900; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 62px; padding: 8px 10px 7px; border-radius: 12px; background: #fff; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.gate__store img { display: block; width: auto; height: 22px; max-width: 100%; object-fit: contain; }
+.gate__store--amazon img { height: 27px; margin-bottom: -4px; }
+.gate__store--bn { --c: #2a5934; }
+.gate__store--bn img { height: 15px; margin: 4px 0 4px; }
+.gate__store--spotify { --c: #1ed760; }
+.gate__store span { font: 700 9.5px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: #5b5b5b; white-space: nowrap; }
+.gate__store:hover, .gate__store:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 3px var(--c), 0 14px 28px -12px var(--c); outline: none; }
+html.gate-back .gate__buy { display: none; }
+@media (max-width: 520px) {
+  .gate__or { justify-content: center; font-size: 10px; letter-spacing: .12em; }
+  .gate__or::before, .gate__or::after { display: none; }
+  .gate__stores { gap: 8px; }
+  .gate__store { height: 58px; padding: 8px 6px 7px; }
+  .gate__store span { font-size: 8.5px; letter-spacing: .03em; }
+}
 .gate.is-opening { animation: gateOpen .85s cubic-bezier(.7, 0, .2, 1) forwards; pointer-events: none; }
 @keyframes gateOpen { 0% { --hole: 0px; opacity: 1; } 75% { opacity: 1; } 100% { --hole: 160vmax; opacity: 0; } }
 @media (max-width: 560px) {
