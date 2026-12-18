@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy: only these sources may run or load here; no inline scripts. Cloudflare's human check, Google
+     Fonts, PitchZing (the booking calendar). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com https://pitchzing-haro.pitchzing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>Book Jason Sullivan on your show · The CIA Asset</title>
+<meta name="description" content="Podcasters, radio and TV hosts: book investigator Jason Sullivan, author of Jeffrey Epstein Was A CIA Asset, on your show. Pick a date and time and your interview is booked on the spot.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://theciaasset.com/book/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theciaasset.com/book/">
+<meta property="og:title" content="Book Jason Sullivan on your show">
+<meta property="og:description" content="Investigator and author of Jeffrey Epstein Was A CIA Asset. Pick a date and time and your interview is booked on the spot.">
+<meta property="og:image" content="https://theciaasset.com/assets/booking-poster-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  Shows book Jason themselves (Jason, 2026-12-18). The host fills in the show, host, link, email, optional phone, radio or on
+  camera, a date and a time range on their own clock. PitchZing (worker/src/showbooking.mjs, POST /public/book-site/booking)
+  checks the time against Jason's booking calendar and books it at once when free: 7 AM to 7 PM Pacific, any day, at least
+  2 hours ahead, 15 minutes kept free between interviews. The host never sees the calendar; they only learn "booked" or "please
+  pick another time". Earlier or later times go to his PR team at TransMedia: email Adrienne Mazzone, cc Julia Didner.
+  No email entry screen on this page: hosts come straight to the form.
+-->
+<style>
+  :root { --paper: #ffffff; --paper-2: #f6f5f1; --ink: #0b0b0d; --ink-2: #3b3b42; --muted: #6b6b73; --line: #e6e3da; --red: #e0121c; --red-ink: #b3121a; --gold: #f6b400; --ok: #157347; --okbg: #e8f6ee; --errbg: #fdecec; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper-2); color: var(--ink); font: 400 16px/1.55 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar__in { max-width: 1180px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 400 20px/1 Anton, Impact, sans-serif; letter-spacing: .04em; }
+  .brand b { color: var(--red); font-weight: 400; }
+  .brand__mark { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); position: relative; }
+  .brand__mark::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--red); }
+  .bar a.back { color: var(--ink-2); font-size: 14px; text-decoration: none; }
+  .bar a.back:hover { color: var(--red); }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
+  .head { margin: 0 0 22px; }
+  .kicker { margin: 0 0 8px; font: 700 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  h1 { margin: 0 0 8px; font: 400 clamp(34px, 6vw, 56px)/.98 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  h1 b { color: var(--red); font-weight: 400; }
+  .lead { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 760px; }
+  .btn.jump { display: none; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
+  .poster { position: sticky; top: 16px; margin: 0; }
+  .poster img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px -34px rgba(0,0,0,.55); background: #111; }
+  .card { background: var(--paper); border-radius: 16px; border-top: 4px solid var(--red); padding: 26px 24px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); }
+  .card h2 { margin: 0 0 4px; font: 400 30px/1.05 Anton, Impact, sans-serif; text-transform: uppercase; }
+  .hours { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); color: var(--ink-2); font-size: 14.5px; }
+  .hours strong { color: var(--ink); }
+  .hours a { color: var(--ink-2); }
+  .f { display: block; margin: 0 0 14px; }
+  .f > span, .lbl { display: block; margin: 0 0 6px; font: 800 13px/1.2 Inter, sans-serif; color: var(--ink); }
+  .f > span i, .lbl i { font-style: normal; font-weight: 600; color: var(--muted); }
+  .f > span em, .lbl em { font-style: normal; color: var(--red); }
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date], input[type=time] { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1 Inter, sans-serif; color: var(--ink); background: #fff; outline: none; -webkit-appearance: none; appearance: none; }
+  input[type=date] { line-height: 48px; }
+  input:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
+  input.bad { border-color: var(--red); background: #fff8f8; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  .seg label { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 10px 12px; border: 2px solid #d5d0c4; border-radius: 12px; background: #fff; cursor: pointer; font: 800 16px/1.15 Inter, sans-serif; text-align: center; transition: border-color .15s, background .15s, box-shadow .15s; }
+  .seg label:hover { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.10); }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { border-color: var(--red); background: #fff1f1; color: var(--red-ink); box-shadow: 0 0 0 4px rgba(224,18,28,.14); }
+  .seg label.on { border-color: var(--red); background: #fff1f1; color: var(--red-ink); box-shadow: 0 0 0 4px rgba(224,18,28,.14); }
+  .seg svg { width: 22px; height: 22px; flex: none; }
+  .seg.bad label { border-color: var(--red); }
+  .tz { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+  .tz button { min-height: 40px; padding: 0 14px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 700 14px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+  .tz button:hover { border-color: var(--red); }
+  .tz button[aria-pressed=true] { border-color: var(--red); background: var(--red); color: #fff; }
+  .tzbox { margin: 0 0 14px; }
+  .tzcur { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #d5d0c4; border-radius: 12px; background: #fff; }
+  .tzcur > svg { width: 22px; height: 22px; flex: none; color: var(--red); }
+  .tzcur > div { flex: 1; min-width: 0; }
+  .tzcur b { display: block; font: 700 16px/1.25 Inter, sans-serif; }
+  .tzcur small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .tzcur small.det { color: var(--ok); }
+  .tzcur small.warn { color: var(--red-ink); font-weight: 600; }
+  .tzbtn { flex: none; min-height: 40px; padding: 0 16px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 700 14px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+  .tzbtn:hover, .tzbtn[aria-expanded=true] { border-color: var(--red); color: var(--red-ink); }
+  .tzpick { margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--paper-2); }
+  .tzpick .tz { margin: 0 0 10px; }
+  .tzpick .tz:empty { display: none; }
+  .tzmine { display: block; width: 100%; margin: 0 0 10px; min-height: 42px; padding: 8px 14px; border: 1.5px solid var(--ok); border-radius: 10px; background: var(--okbg); color: var(--ok); font: 700 14px/1.3 Inter, sans-serif; cursor: pointer; text-align: left; }
+  #tzSearch { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1 Inter, sans-serif; background: #fff; outline: none; margin: 0 0 10px; }
+  #tzSearch:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
+  .tznone { margin: 0; font-size: 14px; color: var(--muted); }
+  /* our own time picker (Jason, 2026-12-18): one complete set of hours and minutes, never the browser's endless looping wheel */
+  .tp { position: relative; }
+  .tpbtn { width: 100%; height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; background: #fff; font: 500 16px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; text-align: left; }
+  .tpbtn.empty .tpval { color: #8a8a92; }
+  .tpbtn svg { width: 20px; height: 20px; flex: none; color: var(--ink-2); }
+  .tpbtn:focus-visible, .tpbtn[aria-expanded=true] { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); outline: none; }
+  .tpbtn.bad { border-color: var(--red); background: #fff8f8; }
+  .tppop { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max(100%, 260px); padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
+  .two > .f:last-child .tppop { left: auto; right: 0; }
+  .tpcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .tpcol { display: flex; flex-direction: column; gap: 2px; }
+  .tpcol .tph { padding: 4px 0 6px; font: 700 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .tpcol button { height: 30px; border: 0; border-radius: 8px; background: transparent; font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+  .tpcol button:hover { background: #fff1f1; color: var(--red-ink); }
+  .tpcol button[aria-pressed=true] { background: var(--red); color: #fff; }
+  .tpdone { width: 100%; height: 40px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 15px/1 Inter, sans-serif; cursor: pointer; }
+  .jt { margin: 2px 0 14px; min-height: 22px; font-size: 14px; color: var(--ink-2); }
+  .jt b { color: var(--ink); }
+  .jt.warn { color: var(--red-ink); font-weight: 600; }
+  .msg { border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; font-size: 15px; background: var(--errbg); color: var(--red-ink); }
+  .msg a { color: inherit; font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 22px; border: 1.5px solid transparent; border-radius: 999px; font: 800 17px/1 Inter, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn--red { background: var(--red); color: #fff; width: 100%; box-shadow: 0 14px 30px -16px rgba(224,18,28,.8); }
+  .btn--red:hover, .btn--red:focus-visible { background: var(--red-ink); }
+  .btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .human { margin: 4px 0 10px; }
+  .fine { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+  .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .foot { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  .foot a { color: var(--ink-2); }
+  /* the pop-up */
+  .ov { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,11,13,.62); backdrop-filter: blur(3px); }
+  .pop { width: 100%; max-width: 520px; max-height: calc(100vh - 32px); overflow: auto; background: #fff; border-radius: 18px; border-top: 5px solid var(--red); padding: 30px 26px 24px; text-align: center; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+  .pop h3 { margin: 6px 0 10px; font: 400 34px/1.02 Anton, Impact, sans-serif; text-transform: uppercase; }
+  .pop p { margin: 0 0 12px; color: var(--ink-2); }
+  .pop .big { font-size: 18px; color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+  .pop .when { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); text-align: left; font-size: 15px; }
+  .pop .when div { display: grid; grid-template-columns: 84px 1fr; gap: 10px; margin: 3px 0; }
+  .pop .when span { color: var(--muted); }
+  .pop .acts { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .pop .acts .btn { width: 100%; }
+  .pop a { color: var(--red-ink); font-weight: 700; }
+  .spin { width: 56px; height: 56px; margin: 6px auto 14px; border-radius: 50%; border: 5px solid #f1d4d5; border-top-color: var(--red); animation: spin .9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .tick { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; background: var(--okbg); color: var(--ok); display: flex; align-items: center; justify-content: center; }
+  .tick svg { width: 34px; height: 34px; }
+  .xmark { width: 64px; height: 64px; margin: 0 auto 6px; border-radius: 50%; background: var(--errbg); color: var(--red); display: flex; align-items: center; justify-content: center; }
+  .xmark svg { width: 30px; height: 30px; }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } html { scroll-behavior: auto; } }
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+    .poster { position: static; max-width: 560px; margin: 0 auto; }
+    .btn.jump { display: inline-flex; margin-top: 14px; width: auto; }
+  }
+  @media (max-width: 480px) { .card { padding: 22px 16px; } .two { grid-template-columns: 1fr; gap: 0; } .pop { padding: 26px 18px 20px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar__in">
+  <a class="brand" href="/"><span class="brand__mark" aria-hidden="true"></span><span>THE <b>CIA</b> ASSET</span></a>
+  <a class="back" href="/">About the book</a>
+</div></header>
+<main>
+  <div class="head">
+    <p class="kicker">Podcasts · Radio · TV</p>
+    <h1>Book Jason <b>on your show</b></h1>
+    <p class="lead">Pick a date and time. If Jason is free, your interview is booked on the spot and you get a confirmation with a calendar invite.</p>
+    <a class="btn btn--red jump" href="#book">Pick a date and time</a>
+  </div>
+  <div class="grid">
+    <figure class="poster">
+      <img src="../assets/booking-poster-720.jpg" srcset="../assets/booking-poster-720.jpg 720w, ../assets/booking-poster-1200.jpg 1200w" sizes="(max-width: 880px) 100vw, 560px" width="1200" height="2176"
+        alt="Book the investigator Jason Sullivan: Chief In-House Investigator to Peter Ticktin at The Ticktin Law Group, author of Jeffrey Epstein Was A CIA Asset. As seen on Newsmax; 370,000+ views of the Michael Franzese interview. Segment ideas: the missing minute, Epstein was a CIA asset, Khashoggi's money, Maxwell and BCCI.">
+    </figure>
+    <section class="card" id="book" aria-labelledby="bookTitle">
+      <h2 id="bookTitle">Request your interview</h2>
+      <p class="hours" id="hours"><strong>Jason is available 7 AM – 7 PM Pacific, any day,</strong> booked at least 2 hours ahead. For an earlier or later time, email his PR team at TransMedia: <a href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Booking%20Jason%20Sullivan">Adrienne Mazzone</a> (amazzone@transmediagroup.com) and cc Julia Didner (julia@transmediagroup.com).</p>
+      <form id="form" novalidate>
+        <label class="f"><span>Show name <em>*</em></span><input type="text" id="showName" maxlength="160" autocomplete="organization" required></label>
+        <label class="f"><span>Show host's name <em>*</em></span><input type="text" id="hostName" maxlength="120" autocomplete="name" required></label>
+        <label class="f"><span>Show web address <em>*</em></span><input type="url" id="showUrl" maxlength="500" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourshow.com" required></label>
+        <div class="two">
+          <label class="f"><span>Email <em>*</em></span><input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourshow.com" required></label>
+          <label class="f"><span>Phone <i>(optional)</i></span><input type="tel" id="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <span class="lbl" id="fmtLbl">Radio or on camera? <em>*</em></span>
+        <div class="seg" id="fmt" role="radiogroup" aria-labelledby="fmtLbl">
+          <label><input type="radio" name="format" value="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>Radio / audio</label>
+          <label><input type="radio" name="format" value="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>On camera</label>
+        </div>
+        <span class="lbl" id="tzLbl">Your time zone</span>
+        <div class="tzbox" role="group" aria-labelledby="tzLbl">
+          <div class="tzcur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            <div><b id="tzName">Pacific Time</b><small id="tzNote"></small></div>
+            <button type="button" class="tzbtn" id="tzChange" aria-expanded="false" aria-controls="tzPick">Change</button></div>
+          <div class="tzpick" id="tzPick" hidden>
+            <button type="button" class="tzmine" id="tzMine" hidden></button>
+            <div class="tz" id="tzCommon"></div>
+            <input type="text" id="tzSearch" autocomplete="off" spellcheck="false" placeholder="Search a city (e.g. London, Tokyo)" aria-label="Search any city or time zone">
+            <div class="tz" id="tzResults" aria-live="polite"></div>
+          </div>
+        </div>
+        <label class="f"><span>Date <em>*</em></span><input type="date" id="date" required></label>
+        <div class="two">
+          <div class="f"><span id="startLbl">Starting at <em>*</em></span>
+            <div class="tp" id="startTp">
+              <button type="button" class="tpbtn empty" id="startBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="startLbl startBtn"><span class="tpval">Choose a time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+              <input type="hidden" id="start">
+              <div class="tppop" id="startPop" role="group" aria-label="Choose a start time" hidden></div>
+            </div>
+          </div>
+          <div class="f"><span id="endLbl">Ending at <em>*</em></span>
+            <div class="tp" id="endTp">
+              <button type="button" class="tpbtn empty" id="endBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="endLbl endBtn"><span class="tpval">Choose a time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
+              <input type="hidden" id="end">
+              <div class="tppop" id="endPop" role="group" aria-label="Choose an end time" hidden></div>
+            </div>
+          </div>
+        </div>
+        <p class="jt" id="jt" aria-live="polite"></p>
+        <label class="trap" aria-hidden="true">Leave this empty<input type="text" id="hp" tabindex="-1" autocomplete="off"></label>
+        <p class="msg" id="msg" role="alert" hidden></p>
+        <div class="human" id="human"></div>
+        <button class="btn btn--red" type="submit" id="go">Check availability &amp; book</button>
+        <p class="fine">Your details go to Jason and his PR team only.</p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="foot">Questions? Email Jason's PR team at TransMedia: <a href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Booking%20Jason%20Sullivan">Adrienne Mazzone, cc Julia Didner</a> · <a href="/">theciaasset.com</a></footer>
+
+<div class="ov" id="ov" hidden>
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
+</div>
+<script src="../assets/book.js?v=1"></script>
+</body>
+</html>
