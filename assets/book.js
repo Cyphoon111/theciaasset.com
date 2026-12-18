@@ -14,6 +14,17 @@
   var PR_MAILTO = 'mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&subject=' + encodeURIComponent('Booking Jason Sullivan');
   var linkify = function (s) { return esc(s).replace(/\b([a-z0-9._-]+@transmediagroup\.com)\b/gi, function (m) { return '<a href="' + esc(PR_MAILTO) + '">' + m + '</a>'; }); };
 
+  // ---- pop-ups beside a field (time zone list, time pickers): below the field, or above it when there is more room there
+  // (on a laptop the page fits one screen, Jason 2026-12-18), and never taller than the room it has
+  function place(pop, anchor, keepSide, roomiest) {   // roomiest: open on whichever side has more room (lists that grow)
+    pop.style.maxHeight = '';
+    if (pop.hidden || getComputedStyle(pop).position !== 'absolute') { pop.classList.remove('up'); return; }
+    var r = anchor.getBoundingClientRect(), below = window.innerHeight - r.bottom - 14, above = r.top - 14;
+    if (!keepSide) pop.classList.toggle('up', roomiest ? above > below : below < pop.scrollHeight && above > below);
+    var room = pop.classList.contains('up') ? above : below;
+    if (pop.scrollHeight > room) pop.style.maxHeight = Math.max(room, 160) + 'px';
+  }
+
   // ---- time zones
   function validTz(tz) { try { new Intl.DateTimeFormat('en-US', { timeZone: tz }).format(0); return true; } catch (e) { return false; } }
   var fmtCache = {};
@@ -59,7 +70,7 @@
     return (nameCache[z] = n + (off ? ' (' + off.replace('-', '−') + ')' : ''));
   }
   function drawTz() {
-    $('tzName').textContent = zoneName(tz);
+    $('tzName').textContent = zoneName(tz); $('tzName').title = zoneName(tz);
     var note = $('tzNote');
     if (tz === detected) { note.textContent = 'Detected automatically from your device'; note.className = 'det'; }
     else if (!detected) { note.textContent = 'We couldn\'t detect your time zone. Please check it, or change it.'; note.className = 'warn'; }
@@ -73,7 +84,7 @@
   function pickTz(z) { tz = z; drawTz(); hint(); showPicker(false); }
   function showPicker(on) {
     $('tzPick').hidden = !on; $('tzChange').textContent = on ? 'Close' : 'Change'; $('tzChange').setAttribute('aria-expanded', on ? 'true' : 'false');
-    if (on) { $('tzSearch').value = ''; $('tzResults').innerHTML = ''; $('tzSearch').focus(); }
+    if (on) { $('tzSearch').value = ''; $('tzResults').innerHTML = ''; place($('tzPick'), $('tzPick').parentNode, false, true); $('tzSearch').focus(); }
   }
   function search() {
     var q = $('tzSearch').value.trim().toLowerCase().replace(/[\s_]+/g, ' ');
@@ -81,11 +92,14 @@
     var hits = ALL.filter(function (z) { return (z.replace(/_/g, ' ') + ' ' + zoneName(z)).toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
     $('tzResults').innerHTML = hits.length ? hits.map(function (z) { return '<button type="button" data-tz="' + esc(z) + '" aria-pressed="' + (z === tz) + '">' + esc(zoneName(z)) + '</button>'; }).join('')
       : '<p class="tznone">No time zone matches "' + esc($('tzSearch').value.trim()) + '". Try a nearby big city.</p>';
+    place($('tzPick'), $('tzPick').parentNode, true);
   }
   $('tzChange').addEventListener('click', function () { showPicker($('tzPick').hidden); });
   $('tzMine').addEventListener('click', function () { if (detected) pickTz(detected); });
   $('tzPick').addEventListener('click', function (e) { var b = e.target.closest('[data-tz]'); if (b) pickTz(b.getAttribute('data-tz')); });
   $('tzSearch').addEventListener('input', search);
+  // a click anywhere else closes the list (a redrawn button is no longer on the page: picking already closed it)
+  document.addEventListener('click', function (e) { if (!$('tzPick').hidden && document.contains(e.target) && !e.target.closest('.tzbox')) showPicker(false); });
   $('tzSearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = $('tzResults').querySelector('[data-tz]'); if (b) pickTz(b.getAttribute('data-tz')); } });
   drawTz();
 
@@ -96,8 +110,8 @@
     $('date').min = f(t); $('date').max = f(m);
   })();
 
-  // ---- the time pickers (Jason, 2026-12-18): hours 1–12, minutes every 5, AM/PM, each shown once, all at once; no looping
-  // wheel. The chosen time sits in a hidden field as HH:MM (24-hour), like the browser's own time field gave.
+  // ---- the time pickers (Jason, 2026-12-18): hours 1–12, minutes every 5, AM/PM, each shown once, all at once, as a compact
+  // grid; no looping wheel. The chosen time sits in a hidden field as HH:MM (24-hour), like the browser's own time field gave.
   var TP = {}, endAuto = false;   // endAuto: the end time was filled in for them (an hour after the start), not chosen
   function fmt12(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); if (!m) return ''; var h = +m[1]; return (h % 12 || 12) + ':' + m[2] + ' ' + (h < 12 ? 'AM' : 'PM'); }
   function setTime(id, v, quiet) {
@@ -110,17 +124,17 @@
   }
   function drawPicker(id) {
     var st = TP[id], col = function (part, head, items) {
-      return '<div class="tpcol" role="group" aria-label="' + head + '"><div class="tph">' + head + '</div>' + items.map(function (x) {
-        return '<button type="button" data-part="' + part + '" data-v="' + x[0] + '" aria-pressed="' + (st[part] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      return '<div class="tpcol ' + part + '" role="group" aria-label="' + head + '"><div class="tph">' + head + '</div><div class="tpgrid">' + items.map(function (x) {
+        return '<button type="button" data-part="' + part + '" data-v="' + x[0] + '" aria-pressed="' + (st[part] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
     };
     var hours = [], mins = [];
     for (var h = 1; h <= 12; h++) hours.push([h, String(h)]);
     for (var m = 0; m < 60; m += 5) mins.push([m, ':' + String(m).padStart(2, '0')]);
-    $(id + 'Pop').innerHTML = '<div class="tpcols">' + col('h', 'Hour', hours) + col('m', 'Min', mins) + col('p', 'AM/PM', [['AM', 'AM'], ['PM', 'PM']]) + '</div><button type="button" class="tpdone">Done</button>';
+    $(id + 'Pop').innerHTML = '<div class="tpcols">' + col('h', 'Hour', hours) + col('m', 'Minutes', mins) + col('p', 'AM/PM', [['AM', 'AM'], ['PM', 'PM']]) + '</div><button type="button" class="tpdone">Done</button>';
   }
   function openPicker(id, on) {
     Object.keys(TP).forEach(function (k) { if (k !== id || !on) { $(k + 'Pop').hidden = true; $(k + 'Btn').setAttribute('aria-expanded', 'false'); } });
-    if (on) { $(id + 'Pop').hidden = false; $(id + 'Btn').setAttribute('aria-expanded', 'true'); $(id + 'Pop').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (on) { $(id + 'Pop').hidden = false; $(id + 'Btn').setAttribute('aria-expanded', 'true'); place($(id + 'Pop'), $(id + 'Tp')); $(id + 'Pop').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }
   ['start', 'end'].forEach(function (id) {
     TP[id] = { h: null, m: null, p: null };
@@ -141,7 +155,7 @@
     });
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.tp')) openPicker(null, false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openPicker(null, false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { openPicker(null, false); if (!$('tzPick').hidden) showPicker(false); } });
 
   // ---- the line under the times: Jason's clock, and a warning before they send what can't be booked
   function times() {

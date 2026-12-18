@@ -37,39 +37,43 @@
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--paper-2); color: var(--ink); font: 400 16px/1.55 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .bar { background: var(--paper); border-bottom: 1px solid var(--line); }
-  .bar__in { max-width: 1180px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .bar__in { max-width: 1240px; margin: 0 auto; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 400 20px/1 Anton, Impact, sans-serif; letter-spacing: .04em; }
   .brand b { color: var(--red); font-weight: 400; }
   .brand__mark { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); position: relative; }
   .brand__mark::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--red); }
   .bar a.back { color: var(--ink-2); font-size: 14px; text-decoration: none; }
   .bar a.back:hover { color: var(--red); }
-  main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
-  .head { margin: 0 0 22px; }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 16px 56px; }
+  .head { grid-area: head; }
   .kicker { margin: 0 0 8px; font: 700 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
   h1 { margin: 0 0 8px; font: 400 clamp(34px, 6vw, 56px)/.98 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
   h1 b { color: var(--red); font-weight: 400; }
   .lead { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 760px; }
   .btn.jump { display: none; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px; align-items: start; }
-  .poster { position: sticky; top: 16px; margin: 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "head head" "poster card"; gap: 22px 28px; align-items: start; }
+  .poster { grid-area: poster; position: sticky; top: 16px; margin: 0; }
   .poster img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 60px -34px rgba(0,0,0,.55); background: #111; }
-  .card { background: var(--paper); border-radius: 16px; border-top: 4px solid var(--red); padding: 26px 24px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); }
+  .card { grid-area: card; background: var(--paper); border-radius: 16px; border-top: 4px solid var(--red); padding: 26px 24px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); }
   .card h2 { margin: 0 0 4px; font: 400 30px/1.05 Anton, Impact, sans-serif; text-transform: uppercase; }
   .hours { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); color: var(--ink-2); font-size: 14.5px; }
   .hours strong { color: var(--ink); }
   .hours a { color: var(--ink-2); }
-  .f { display: block; margin: 0 0 14px; }
+  /* the fields: one grid; phones stack them, a laptop or PC screen lays them out four rows deep (see the one-screen layout) */
+  .fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 12px; }
+  .fields > * { grid-column: span 6; min-width: 0; }
+  .fields > .half { grid-column: span 3; }
+  .f { display: block; margin: 0; }
   .f > span, .lbl { display: block; margin: 0 0 6px; font: 800 13px/1.2 Inter, sans-serif; color: var(--ink); }
   .f > span i, .lbl i { font-style: normal; font-weight: 600; color: var(--muted); }
   .f > span em, .lbl em { font-style: normal; color: var(--red); }
-  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date], input[type=time] { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1 Inter, sans-serif; color: var(--ink); background: #fff; outline: none; -webkit-appearance: none; appearance: none; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date] { width: 100%; height: 50px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1 Inter, sans-serif; color: var(--ink); background: #fff; outline: none; -webkit-appearance: none; appearance: none; }
   input[type=date] { line-height: 48px; }
   input:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
   input.bad { border-color: var(--red); background: #fff8f8; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg label { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 10px 12px; border: 2px solid #d5d0c4; border-radius: 12px; background: #fff; cursor: pointer; font: 800 16px/1.15 Inter, sans-serif; text-align: center; transition: border-color .15s, background .15s, box-shadow .15s; }
   .seg label:hover { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.10); }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -81,14 +85,15 @@
   .tz button { min-height: 40px; padding: 0 14px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 700 14px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
   .tz button:hover { border-color: var(--red); }
   .tz button[aria-pressed=true] { border-color: var(--red); background: var(--red); color: #fff; }
-  .tzbox { margin: 0 0 14px; }
+  .tzbox { position: relative; }
   .tzcur { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #d5d0c4; border-radius: 12px; background: #fff; }
   .tzcur > svg { width: 22px; height: 22px; flex: none; color: var(--red); }
   .tzcur > div { flex: 1; min-width: 0; }
-  .tzcur b { display: block; font: 700 16px/1.25 Inter, sans-serif; }
-  .tzcur small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
-  .tzcur small.det { color: var(--ok); }
-  .tzcur small.warn { color: var(--red-ink); font-weight: 600; }
+  .tzcur b { display: block; font: 700 16px/1.25 Inter, sans-serif; overflow: hidden; text-overflow: ellipsis; }
+  #tzNote { margin-left: 4px; font: 600 12.5px/1.2 Inter, sans-serif; color: var(--muted); }
+  #tzNote::before { content: '· '; }
+  #tzNote.det { color: var(--ok); }
+  #tzNote.warn { color: var(--red-ink); }
   .tzbtn { flex: none; min-height: 40px; padding: 0 16px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 700 14px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
   .tzbtn:hover, .tzbtn[aria-expanded=true] { border-color: var(--red); color: var(--red-ink); }
   .tzpick { margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--paper-2); }
@@ -105,16 +110,19 @@
   .tpbtn svg { width: 20px; height: 20px; flex: none; color: var(--ink-2); }
   .tpbtn:focus-visible, .tpbtn[aria-expanded=true] { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); outline: none; }
   .tpbtn.bad { border-color: var(--red); background: #fff8f8; }
-  .tppop { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max(100%, 260px); padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
-  .two > .f:last-child .tppop { left: auto; right: 0; }
-  .tpcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .tpcol { display: flex; flex-direction: column; gap: 2px; }
-  .tpcol .tph { padding: 4px 0 6px; font: 700 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
-  .tpcol button { height: 30px; border: 0; border-radius: 8px; background: transparent; font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
-  .tpcol button:hover { background: #fff1f1; color: var(--red-ink); }
-  .tpcol button[aria-pressed=true] { background: var(--red); color: #fff; }
-  .tpdone { width: 100%; height: 40px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 15px/1 Inter, sans-serif; cursor: pointer; }
-  .jt { margin: 2px 0 14px; min-height: 22px; font-size: 14px; color: var(--ink-2); }
+  /* a compact grid: 1-12 and :00-:55 three across, like a clock face read in rows; opens upward when there is more room above */
+  .tppop { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: min(340px, calc(100vw - 32px)); padding: 12px; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
+  #endPop { left: auto; right: 0; }
+  .tppop.up, .tzpick.up { top: auto; bottom: calc(100% + 6px); }
+  .tpcols { display: grid; grid-template-columns: 3fr 3.4fr 1.3fr; gap: 10px; }
+  .tph { padding: 2px 0 7px; font: 700 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; white-space: nowrap; }
+  .tpgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .tpcol.p .tpgrid { grid-template-columns: 1fr; }
+  .tpgrid button { height: 34px; padding: 0; border: 0; border-radius: 8px; background: var(--paper-2); font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+  .tpgrid button:hover { background: #fff1f1; color: var(--red-ink); }
+  .tpgrid button[aria-pressed=true] { background: var(--red); color: #fff; }
+  .tpdone { width: 100%; height: 40px; margin-top: 10px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 15px/1 Inter, sans-serif; cursor: pointer; }
+  .jt { margin: 10px 0 14px; min-height: 22px; font-size: 14px; color: var(--ink-2); }
   .jt b { color: var(--ink); }
   .jt.warn { color: var(--red-ink); font-weight: 600; }
   .msg { border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; font-size: 15px; background: var(--errbg); color: var(--red-ink); }
@@ -127,7 +135,7 @@
   .human { margin: 4px 0 10px; }
   .fine { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
   .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .foot { max-width: 1180px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; text-align: center; }
+  .foot { max-width: 1240px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; text-align: center; }
   .foot a { color: var(--ink-2); }
   /* the pop-up */
   .ov { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,11,13,.62); backdrop-filter: blur(3px); }
@@ -149,11 +157,62 @@
   .xmark svg { width: 30px; height: 30px; }
   @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } html { scroll-behavior: auto; } }
   @media (max-width: 880px) {
-    .grid { grid-template-columns: 1fr; }
-    .poster { position: static; max-width: 560px; margin: 0 auto; }
+    .grid { grid-template-columns: 1fr; grid-template-areas: "head" "poster" "card"; gap: 24px; }
+    .poster { position: static; width: 100%; max-width: 560px; margin: 0 auto; }
     .btn.jump { display: inline-flex; margin-top: 14px; width: auto; }
   }
-  @media (max-width: 480px) { .card { padding: 22px 16px; } .two { grid-template-columns: 1fr; gap: 0; } .pop { padding: 26px 18px 20px; } }
+  @media (max-width: 480px) { .card { padding: 22px 16px; } .fields > .half { grid-column: span 6; } .pop { padding: 26px 18px 20px; } }
+  /* ONE SCREEN on a laptop or PC (Jason, 2026-12-18: "all of this should fit on the page without any scrolling needed"):
+     the poster is sized to the screen's height, the title sits beside it, and the form is four rows of fields. Sizes follow
+     the window's height, so a 1366x768 laptop and a 1080p monitor both show the whole page. */
+  @media (min-width: 960px) and (min-height: 560px) {
+    :root { --barh: 50px; --foot: 28px; --ctl: clamp(36px, 5vh, 50px); --gap: clamp(7px, calc(2vh - 5px), 16px);
+      --ph: calc(100vh - var(--barh) - 20px - var(--foot) - 2px); }
+    .bar__in, main, .foot { max-width: 1440px; }
+    .bar__in { height: var(--barh); padding: 0 16px; }
+    main { padding: 12px 16px 8px; }
+    .grid { grid-template-columns: min(calc(var(--ph) * .5514), 540px) minmax(0, 1fr); grid-template-areas: "poster head" "poster card"; grid-template-rows: auto 1fr; gap: var(--gap) 28px; }
+    .poster { position: static; }
+    .poster img { max-height: var(--ph); object-fit: contain; }
+    .kicker { margin-bottom: 6px; font-size: 11px; }
+    h1 { margin-bottom: 4px; font-size: clamp(30px, 5.4vh, 54px); }
+    .lead { font-size: 15px; line-height: 1.45; }
+    .card { padding: clamp(12px, 1.9vh, 20px) 20px; }
+    .card h2 { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hours { margin-bottom: var(--gap); padding: 8px 12px; font-size: 13px; line-height: 1.45; }
+    .fields { gap: var(--gap) 12px; }
+    .fields > .d3 { grid-column: span 3; }
+    .fields > .d2 { grid-column: span 2; }
+    .f > span, .lbl { margin-bottom: 4px; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date], .tpbtn { height: var(--ctl); font-size: 15px; }
+    input[type=date] { line-height: calc(var(--ctl) - 2px); }
+    .seg { gap: 8px; }
+    .seg label { min-height: var(--ctl); padding: 2px 8px; gap: 8px; border-width: 1.5px; border-radius: 10px; font-size: 14.5px; }
+    .seg svg { width: 18px; height: 18px; }
+    .tzcur { height: var(--ctl); padding: 0 5px 0 12px; gap: 8px; border-radius: 10px; }
+    .tzcur > svg { width: 18px; height: 18px; }
+    .tzcur b { font-size: 14.5px; white-space: nowrap; }
+    .tzbtn { min-height: 0; height: calc(var(--ctl) - 10px); padding: 0 12px; font-size: 13px; }
+    .tzpick { position: absolute; z-index: 30; top: calc(100% + 6px); right: 0; width: max(100%, 380px); margin: 0; padding: 12px; overflow-y: auto; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
+    .tz button { min-height: 34px; padding: 0 12px; font-size: 13px; }
+    .tzmine { min-height: 36px; font-size: 13px; }
+    #tzSearch { height: 40px; font-size: 15px; }
+    .jt { min-height: 20px; margin: 6px 0 var(--gap); font-size: 13.5px; line-height: 1.4; }
+    .msg { margin-bottom: var(--gap); padding: 8px 12px; font-size: 14px; }
+    .human { margin: 0 0 6px; }
+    #go { min-height: clamp(42px, 5.6vh, 54px); font-size: 16px; }
+    .fine { margin-top: 6px; font-size: 12.5px; }
+    .tzcur b { font-size: 14.5px; }
+    .foot { height: var(--foot); padding: 0 16px; overflow: hidden; font-size: 13px; line-height: var(--foot); white-space: nowrap; }
+  }
+  @media (min-width: 960px) and (min-height: 560px) and (max-height: 700px) {
+    :root { --barh: 46px; --foot: 22px; }
+    .lead { font-size: 14px; } .hours { font-size: 12.5px; padding: 6px 10px; } .jt { margin: 4px 0 6px; } .fine { margin-top: 4px; }
+  }
+  @media (min-width: 960px) and (min-height: 560px) and (max-height: 630px) {
+    :root { --ctl: 34px; }
+    h1 { font-size: 28px; } .kicker { margin-bottom: 4px; } .card { padding: 10px 18px; }
+  }
 </style>
 </head>
 <body>
@@ -162,13 +221,13 @@
   <a class="back" href="https://theciaasset.com/">About the book</a>
 </div></header>
 <main>
+  <div class="grid">
   <div class="head">
     <p class="kicker">Podcasts · Radio · TV</p>
     <h1>Book Jason <b>on your show</b></h1>
     <p class="lead">Pick a date and time. If Jason is free, your interview is booked on the spot and you get a confirmation with a calendar invite.</p>
     <a class="btn btn--red jump" href="#book">Pick a date and time</a>
   </div>
-  <div class="grid">
     <figure class="poster">
       <img src="../assets/booking-poster-720.jpg" srcset="../assets/booking-poster-720.jpg 720w, ../assets/booking-poster-1200.jpg 1200w" sizes="(max-width: 880px) 100vw, 560px" width="1200" height="2176"
         alt="Book the investigator Jason Sullivan: Chief In-House Investigator to Peter Ticktin at The Ticktin Law Group, author of Jeffrey Epstein Was A CIA Asset. As seen on Newsmax; 370,000+ views of the Michael Franzese interview. Segment ideas: the missing minute, Epstein was a CIA asset, Khashoggi's money, Maxwell and BCCI.">
@@ -177,40 +236,40 @@
       <h2 id="bookTitle">Request your interview</h2>
       <p class="hours" id="hours"><strong>Jason is available 7 AM – 7 PM Pacific, any day,</strong> booked at least 2 hours ahead. For an earlier or later time, email his PR team at TransMedia: <a href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Booking%20Jason%20Sullivan">Adrienne Mazzone</a> (amazzone@transmediagroup.com) and cc Julia Didner (julia@transmediagroup.com).</p>
       <form id="form" novalidate>
-        <label class="f"><span>Show name <em>*</em></span><input type="text" id="showName" maxlength="160" autocomplete="organization" required></label>
-        <label class="f"><span>Show host's name <em>*</em></span><input type="text" id="hostName" maxlength="120" autocomplete="name" required></label>
-        <label class="f"><span>Show web address <em>*</em></span><input type="url" id="showUrl" maxlength="500" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourshow.com" required></label>
-        <div class="two">
-          <label class="f"><span>Email <em>*</em></span><input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourshow.com" required></label>
-          <label class="f"><span>Phone <i>(optional)</i></span><input type="tel" id="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label>
-        </div>
-        <span class="lbl" id="fmtLbl">Radio or on camera? <em>*</em></span>
-        <div class="seg" id="fmt" role="radiogroup" aria-labelledby="fmtLbl">
-          <label><input type="radio" name="format" value="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>Radio / audio</label>
-          <label><input type="radio" name="format" value="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>On camera</label>
-        </div>
-        <span class="lbl" id="tzLbl">Your time zone</span>
-        <div class="tzbox" role="group" aria-labelledby="tzLbl">
-          <div class="tzcur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
-            <div><b id="tzName">Pacific Time</b><small id="tzNote"></small></div>
-            <button type="button" class="tzbtn" id="tzChange" aria-expanded="false" aria-controls="tzPick">Change</button></div>
-          <div class="tzpick" id="tzPick" hidden>
-            <button type="button" class="tzmine" id="tzMine" hidden></button>
-            <div class="tz" id="tzCommon"></div>
-            <input type="text" id="tzSearch" autocomplete="off" spellcheck="false" placeholder="Search a city (e.g. London, Tokyo)" aria-label="Search any city or time zone">
-            <div class="tz" id="tzResults" aria-live="polite"></div>
+        <div class="fields">
+          <label class="f d3"><span>Show name <em>*</em></span><input type="text" id="showName" maxlength="160" autocomplete="organization" required></label>
+          <label class="f d3"><span>Show host's name <em>*</em></span><input type="text" id="hostName" maxlength="120" autocomplete="name" required></label>
+          <label class="f d2"><span>Show web address <em>*</em></span><input type="url" id="showUrl" maxlength="500" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="yourshow.com" required></label>
+          <label class="f half d2"><span>Email <em>*</em></span><input type="email" id="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@yourshow.com" required></label>
+          <label class="f half d2"><span>Phone <i>(optional)</i></span><input type="tel" id="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label>
+          <div class="f d3"><span class="lbl" id="fmtLbl">Radio or on camera? <em>*</em></span>
+            <div class="seg" id="fmt" role="radiogroup" aria-labelledby="fmtLbl">
+              <label><input type="radio" name="format" value="radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>Radio / audio</label>
+              <label><input type="radio" name="format" value="camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg>On camera</label>
+            </div>
           </div>
-        </div>
-        <label class="f"><span>Date <em>*</em></span><input type="date" id="date" required></label>
-        <div class="two">
-          <div class="f"><span id="startLbl">Starting at <em>*</em></span>
+          <div class="f d3"><span class="lbl" id="tzLbl">Your time zone<small id="tzNote"></small></span>
+            <div class="tzbox" role="group" aria-labelledby="tzLbl">
+              <div class="tzcur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                <div><b id="tzName">Pacific Time</b></div>
+                <button type="button" class="tzbtn" id="tzChange" aria-expanded="false" aria-controls="tzPick">Change</button></div>
+              <div class="tzpick" id="tzPick" hidden>
+                <button type="button" class="tzmine" id="tzMine" hidden></button>
+                <div class="tz" id="tzCommon"></div>
+                <input type="text" id="tzSearch" autocomplete="off" spellcheck="false" placeholder="Search a city (e.g. London, Tokyo)" aria-label="Search any city or time zone">
+                <div class="tz" id="tzResults" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <label class="f d2"><span>Date <em>*</em></span><input type="date" id="date" required></label>
+          <div class="f half d2"><span id="startLbl">Starting at <em>*</em></span>
             <div class="tp" id="startTp">
               <button type="button" class="tpbtn empty" id="startBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="startLbl startBtn"><span class="tpval">Choose a time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
               <input type="hidden" id="start">
               <div class="tppop" id="startPop" role="group" aria-label="Choose a start time" hidden></div>
             </div>
           </div>
-          <div class="f"><span id="endLbl">Ending at <em>*</em></span>
+          <div class="f half d2"><span id="endLbl">Ending at <em>*</em></span>
             <div class="tp" id="endTp">
               <button type="button" class="tpbtn empty" id="endBtn" aria-haspopup="true" aria-expanded="false" aria-labelledby="endLbl endBtn"><span class="tpval">Choose a time</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>
               <input type="hidden" id="end">
@@ -233,6 +292,6 @@
 <div class="ov" id="ov" hidden>
   <div class="pop" id="pop" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
 </div>
-<script src="../assets/book.js?v=1"></script>
+<script src="../assets/book.js?v=2"></script>
 </body>
 </html>
