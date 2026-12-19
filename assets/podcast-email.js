@@ -1,71 +1,94 @@
-// Copy-code page for the podcast & news-host booking email (theciaasset.com/podcast-email/, Jason 2026-12-18).
-// Every copy text is loaded when the page opens, so a click copies at once (Safari only allows a copy inside the click).
-// Falls back to a hidden text box + execCommand('copy') where the Clipboard API is missing or refused.
+// Copy page for the podcast & news-host booking email (theciaasset.com/podcast-email/, Jason 2026-12-18).
+// Each "Copy the email" button puts TWO versions on the clipboard at once:
+//   text/html  = the finished email (email-for-pasting.html): what Outlook, Gmail and Apple Mail paste into a new message
+//   text/plain = the email's code for that tool: what Mailchimp's and Constant Contact's code boxes paste
+// (Jason pasted the code-only copy into Outlook and got raw code, 12-18.) Everything is loaded when the page opens,
+// so a click copies at once (Safari only allows a copy inside the click).
 (function () {
   'use strict';
   var texts = {};
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.copy[data-file]'));
 
-  buttons.forEach(function (b) {
-    var f = b.getAttribute('data-file');
-    fetch(f, { cache: 'no-cache' }).then(function (r) {
+  function load(f) {
+    if (!f || texts[f] != null) return Promise.resolve();
+    return fetch(f, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(f + ' ' + r.status);
       return r.text();
-    }).then(function (t) { texts[f] = t; }).catch(function () { /* the click retries */ });
+    }).then(function (t) { texts[f] = t; });
+  }
+  buttons.forEach(function (b) {
+    load(b.getAttribute('data-file')).catch(function () {});
+    load(b.getAttribute('data-html')).catch(function () {});
   });
 
-  function fallbackCopy(t) {
+  // 1st choice: the copy event, which writes our exact HTML and text (the async clipboard API rewrites HTML in Chromium).
+  function copyByEvent(text, html) {
+    var wrote = false;
+    function onCopy(e) {
+      e.clipboardData.setData('text/plain', text);
+      if (html) e.clipboardData.setData('text/html', html);
+      e.preventDefault();
+      wrote = true;
+    }
     var box = document.getElementById('fallback');
-    box.value = t;
+    box.value = text;
     box.focus();
     box.select();
-    box.setSelectionRange(0, t.length);
+    box.setSelectionRange(0, text.length);
+    document.addEventListener('copy', onCopy, true);
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.removeEventListener('copy', onCopy, true);
     box.blur();
-    return ok;
+    return ok && wrote;
   }
 
-  function copyText(t) {
+  function copy(text, html) {
+    if (copyByEvent(text, html)) return Promise.resolve(true);
     if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return fallbackCopy(t); });
+      if (html && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/html': new Blob([html], { type: 'text/html' })
+        });
+        return navigator.clipboard.write([item]).then(function () { return true; }, function () {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+        });
+      }
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
     }
-    return Promise.resolve(fallbackCopy(t));
+    return Promise.resolve(false);
   }
 
   function show(b, ok) {
     var tool = b.getAttribute('data-tool');
     var small = b.querySelector('small');
     if (!b.dataset.label) b.dataset.label = small.textContent;
-    if (ok) {
-      buttons.forEach(function (o) {
-        if (o === b) return;
-        o.classList.remove('done');
-        if (o.dataset.label) o.querySelector('small').textContent = o.dataset.label;
+    if (!ok) { small.textContent = 'Copy failed: try again'; return; }
+    buttons.forEach(function (o) {
+      if (o === b) return;
+      o.classList.remove('done');
+      if (o.dataset.label) o.querySelector('small').textContent = o.dataset.label;
+    });
+    b.classList.add('done');
+    small.textContent = '\u2713 Copied';
+    if (tool !== 'subject') {   // the subject button leaves the email's paste tip showing
+      ['mail', 'mailchimp', 'cc'].forEach(function (k) {
+        var s = document.getElementById('status-' + k);
+        if (s) s.hidden = k !== tool;
       });
-      b.classList.add('done');
-      small.textContent = '\u2713 Copied';
-      if (tool !== 'subject') {   // the subject button leaves the code's paste tip showing
-        ['mailchimp', 'cc', 'other'].forEach(function (k) {
-          var s = document.getElementById('status-' + k);
-          if (s) s.hidden = k !== tool;
-        });
-      }
-    } else {
-      small.textContent = 'Copy failed: try again';
     }
   }
 
   buttons.forEach(function (b) {
     b.addEventListener('click', function () {
-      var f = b.getAttribute('data-file');
-      if (texts[f] != null) {
-        copyText(texts[f]).then(function (ok) { show(b, ok); });
+      var f = b.getAttribute('data-file'), h = b.getAttribute('data-html');
+      if (texts[f] != null && (!h || texts[h] != null)) {
+        copy(texts[f], h ? texts[h] : null).then(function (ok) { show(b, ok); });
         return;
       }
-      fetch(f, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
-        texts[f] = t;
-        return copyText(t);
+      Promise.all([load(f), load(h)]).then(function () {
+        return copy(texts[f], h ? texts[h] : null);
       }).then(function (ok) { show(b, ok); }, function () { show(b, false); });
     });
   });

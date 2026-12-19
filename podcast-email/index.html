@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!--
   Copy-code page for the podcast & news-host booking email (Jason, 2026-12-18: "provide a simple copy code link they can
-  simply paste"). For Adrienne and Julia at TransMedia: one button copies the email's code for their email tool, one copies
+  simply paste"). For Adrienne and Julia at TransMedia: one button copies the email (formatted for Outlook/Gmail, code for code boxes), one copies
   the subject line, and the live email shows underneath exactly as hosts get it. The code files are built by
   email-drafts/podcast-poster/build_handoff.py from the master email.html (do not edit them by hand). Not linked from the
   site, not indexed. No email entry screen and no sound on this page.
@@ -56,20 +56,20 @@
 <body>
 <div class="top">
   <h1>The &ldquo;Book Jason&rdquo; email</h1>
-  <p class="lede">Copy it, paste it into your email tool, and send it to your podcast and news-host lists.</p>
+  <p class="lede">Copy it, paste it into a new email, and send it to your podcast and news-host lists.</p>
 
   <section class="step">
     <div class="num" aria-hidden="true">1</div>
     <div class="step__body">
-      <h2>Copy the email for your email tool</h2>
+      <h2>Copy the email, then paste it into a new email</h2>
       <div class="tools">
-        <button class="copy" type="button" data-file="code-mailchimp.txt" data-tool="mailchimp"><small>Copy code</small>Mailchimp</button>
-        <button class="copy" type="button" data-file="code-constant-contact.txt" data-tool="cc"><small>Copy code</small>Constant Contact</button>
-        <button class="copy" type="button" data-file="code-other-tool.txt" data-tool="other"><small>Copy code</small>Any other email tool</button>
+        <button class="copy" type="button" data-file="code-any-email.txt" data-html="email-for-pasting.html" data-tool="mail"><small>Copy the email</small>Outlook, Gmail or any other</button>
+        <button class="copy" type="button" data-file="code-mailchimp.txt" data-html="email-for-pasting.html" data-tool="mailchimp"><small>Copy the email</small>Mailchimp</button>
+        <button class="copy" type="button" data-file="code-constant-contact.txt" data-html="email-for-pasting.html" data-tool="cc"><small>Copy the email</small>Constant Contact</button>
       </div>
+      <p class="status" id="status-mail" hidden aria-live="polite"><b>&#10003; Copied.</b> Open a new email and paste. <b>In Outlook:</b> click the small clipboard button that pops up under what you pasted and choose <b>Keep Source Formatting</b>.</p>
       <p class="status" id="status-mailchimp" hidden aria-live="polite"><b>&#10003; Copied.</b> In Mailchimp, create an email, choose <b>Use HTML to code my own</b>, then <b>Paste in Code</b>, and paste.</p>
       <p class="status" id="status-cc" hidden aria-live="polite"><b>&#10003; Copied.</b> In Constant Contact, create a <b>Custom Code</b> email and paste.</p>
-      <p class="status" id="status-other" hidden aria-live="polite"><b>&#10003; Copied.</b> Paste it where your email tool takes HTML code. Then change <code>{{FIRST_NAME}}</code> to your first-name field and <code>{{UNSUBSCRIBE_URL}}</code> to your unsubscribe link.</p>
     </div>
   </section>
 
@@ -86,7 +86,7 @@
     <div class="num" aria-hidden="true">3</div>
     <div class="step__body">
       <h2>Send yourself a test, then send it to your list</h2>
-      <p class="note">Your test should look just like the email below. Each host sees &ldquo;Hi&rdquo; and their first name, or &ldquo;Hi there,&rdquo; when there&rsquo;s no name.</p>
+      <p class="note">Your test should look just like the email below. From Outlook or Gmail it starts &ldquo;Hi there,&rdquo;; Mailchimp and Constant Contact put in each host&rsquo;s first name.</p>
     </div>
   </section>
 </div>
@@ -97,6 +97,6 @@
 </section>
 
 <textarea class="fallback" id="fallback" aria-hidden="true" tabindex="-1" readonly></textarea>
-<script src="../assets/podcast-email.js?v=1"></script>
+<script src="../assets/podcast-email.js?v=2"></script>
 </body>
 </html>
