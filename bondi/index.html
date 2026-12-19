@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Content Security Policy: only these sources may run or load here; no inline scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>Pam Bondi on the missing minute · The CIA Asset</title>
+<meta name="description" content="Attorney General Pam Bondi fields press-pool questions about the missing minute in the Epstein jail video at President Trump's Cabinet meeting, July 8, 2025, the day after Jason Sullivan exposed it.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://theciaasset.com/bondi/">
+<meta property="og:type" content="video.other">
+<meta property="og:site_name" content="The CIA Asset">
+<meta property="og:url" content="https://theciaasset.com/bondi/">
+<meta property="og:title" content="Pam Bondi on the missing minute">
+<meta property="og:description" content="President Trump's Cabinet meeting, July 8, 2025: the Attorney General is asked about the missing minute, the day after Jason Sullivan exposed it.">
+<meta property="og:image" content="https://theciaasset.com/assets/bondi-missing-minute-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Pop-up video window for the Pam Bondi clip (Jason, 2026-12-18), linked from the podcaster email's timeline line
+  "Attorney General Pam Bondi fields press-pool questions about the missing minute at President Trump's Cabinet meeting".
+  An email cannot open a pop-up itself, so this page opens straight into one. The clip is the same file the home page plays
+  (assets/bondi-missing-minute.mp4, 46 s, 720x1280). No email entry screen and no sound effects on this page.
+-->
+<style>
+  :root { --gold: #ffc21a; --red: #e3121b; --ink: #0b0b0d; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--ink); color: #e9e9e9; font: 400 16px/1.5 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .backdrop { position: fixed; inset: 0; background: url(../assets/bondi-missing-minute-poster.jpg) center / cover no-repeat; filter: blur(28px) brightness(.32); transform: scale(1.15); }
+  .page { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 28px 18px; text-align: center; }
+  .page h1 { margin: 0; font: 400 clamp(30px, 5vw, 46px)/1.05 Anton, Impact, sans-serif; letter-spacing: .01em; color: #fff; text-transform: uppercase; }
+  .page p { margin: 0; max-width: 34em; color: #cfcfd4; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 12px; font: 800 15px/1 Inter, Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 3px solid var(--gold); }
+  .btn--red { background: var(--red); color: #fff; }
+  .btn--ghost { background: transparent; color: var(--gold); }
+  .btn:hover, .btn:focus-visible { box-shadow: 0 0 0 4px rgba(255,194,26,.25), 0 0 22px rgba(227,18,27,.55); outline: none; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+  /* The pop-up window */
+  .pop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,.72); z-index: 10; }
+  .win { position: relative; display: flex; flex-direction: column; width: min(440px, 100%, calc((100dvh - 210px) * 9 / 16 + 2px)); min-width: min(300px, 100%); max-height: calc(100dvh - 28px); background: #141417; border: 1px solid #2c2c31; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(255,194,26,.12); overflow: hidden; }
+  .win__bar { display: flex; align-items: flex-start; gap: 12px; padding: 12px 12px 10px 16px; text-align: left; border-bottom: 1px solid #26262b; }
+  .win__title { flex: 1; min-width: 0; }
+  .win__kicker { margin: 0 0 2px; font: 800 11px/1.3 Inter, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .win__h { margin: 0; font: 700 16px/1.3 Inter, Arial, sans-serif; color: #fff; }
+  .win__x { flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid #3a3a40; background: #1d1d21; color: #fff; font: 400 24px/1 Arial, sans-serif; cursor: pointer; }
+  .win__x:hover, .win__x:focus-visible { border-color: var(--gold); color: var(--gold); outline: none; }
+  .win__screen { position: relative; background: #000; aspect-ratio: 9 / 16; width: 100%; }
+  .win__screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+  .win__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 10px; border: 0; background: none; cursor: pointer; color: #fff; font: 800 13px/1.2 Inter, Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+  .win__play span.disc { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--red); border: 3px solid var(--gold); box-shadow: 0 0 30px rgba(227,18,27,.75); }
+  .win__play svg { width: 36px; height: 36px; margin-left: 5px; fill: #fff; }
+  .win__foot { padding: 10px 16px 14px; text-align: left; font-size: 13.5px; line-height: 1.45; color: #bdbdc4; border-top: 1px solid #26262b; }
+  .win__foot a { color: var(--gold); font-weight: 700; }
+  @media (max-height: 560px) { .win__foot { display: none; } }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<main class="page" id="page">
+  <h1>Pam Bondi on the missing minute</h1>
+  <p>President Trump&rsquo;s Cabinet meeting, July 8, 2025, 11:00 AM Eastern: the morning after Jason Sullivan exposed the missing minute on Unleashed.news.</p>
+  <div class="row">
+    <button class="btn btn--ghost" type="button" id="reopen">&#9654; Watch the video</button>
+    <a class="btn btn--red" href="../book/">Book Jason on your show</a>
+  </div>
+  <p><a href="../evidence/" style="color:#ffc21a;font-weight:700">See the evidence</a> &middot; <a href="../" style="color:#ffc21a;font-weight:700">TheCIAAsset.com</a></p>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+  <div class="win">
+    <div class="win__bar">
+      <div class="win__title">
+        <p class="win__kicker">The next morning &middot; July 8, 2025</p>
+        <h2 class="win__h" id="pop-title">Attorney General Pam Bondi on the missing minute, at President Trump&rsquo;s Cabinet meeting</h2>
+      </div>
+      <button class="win__x" type="button" id="close" aria-label="Close the video">&times;</button>
+    </div>
+    <div class="win__screen">
+      <video id="vid" src="../assets/bondi-missing-minute.mp4" poster="../assets/bondi-missing-minute-poster.jpg" preload="auto" playsinline controls width="720" height="1280" aria-label="Attorney General Pam Bondi explains why a minute is missing from the Epstein jail video, at President Trump's Cabinet meeting on July 8, 2025"></video>
+      <button class="win__play" type="button" id="play" aria-label="Play the video with sound"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg></span>Play with sound</button>
+    </div>
+    <div class="win__foot">The day before, Jason Sullivan was first to report the missing minute in the DOJ&rsquo;s &ldquo;raw&rdquo; jail video. <a href="https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-cabinet-meeting-july-8-2025/" target="_blank" rel="noopener">Transcript</a> &middot; <a href="../book/">Book Jason</a></div>
+  </div>
+</div>
+
+<script src="../assets/bondi.js?v=1"></script>
+</body>
+</html>
