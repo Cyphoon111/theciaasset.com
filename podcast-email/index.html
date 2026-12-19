@@ -49,6 +49,7 @@
   .note { margin: 0; color: #cfcfd4; }
   .see { max-width: 1100px; margin: 26px auto 0; padding: 0 0 40px; }
   .see h2 { margin: 0 0 10px; padding: 0 18px; font: 800 13px/1.3 Inter, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); text-align: center; }
+  .see-for { margin: -6px 0 12px; color: #cfcfd4; font-size: 15px; text-align: center; }
   .see iframe { display: block; width: 100%; height: 1500px; border: 0; background: var(--ink); }
   .fallback { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
 </style>
@@ -67,7 +68,7 @@
         <button class="copy" type="button" data-file="code-mailchimp.txt" data-html="email-for-pasting.html" data-tool="mailchimp"><small>Copy the email</small>Mailchimp</button>
         <button class="copy" type="button" data-file="code-constant-contact.txt" data-html="email-for-pasting.html" data-tool="cc"><small>Copy the email</small>Constant Contact</button>
       </div>
-      <p class="status" id="status-mail" hidden aria-live="polite"><b>&#10003; Copied.</b> Open a new email and paste. <b>In Outlook:</b> click the small clipboard button that pops up under what you pasted and choose <b>Keep Source Formatting</b>.</p>
+      <p class="status" id="status-mail" hidden aria-live="polite"><b>&#10003; Copied.</b> Open a new email and paste it in.</p>
       <p class="status" id="status-mailchimp" hidden aria-live="polite"><b>&#10003; Copied.</b> In Mailchimp, create an email, choose <b>Use HTML to code my own</b>, then <b>Paste in Code</b>, and paste.</p>
       <p class="status" id="status-cc" hidden aria-live="polite"><b>&#10003; Copied.</b> In Constant Contact, create a <b>Custom Code</b> email and paste.</p>
     </div>
@@ -86,17 +87,18 @@
     <div class="num" aria-hidden="true">3</div>
     <div class="step__body">
       <h2>Send yourself a test, then send it to your list</h2>
-      <p class="note">Your test should look just like the email below. From Outlook or Gmail it starts &ldquo;Hi there,&rdquo;; Mailchimp and Constant Contact put in each host&rsquo;s first name.</p>
+      <p class="note">Your test should look just like the email below.</p>
     </div>
   </section>
 </div>
 
 <section class="see">
   <h2>&#9660; Exactly what hosts will see &#9660;</h2>
-  <iframe id="preview" src="preview.html" title="The Book Jason email, exactly as hosts will see it" loading="eager"></iframe>
+  <p class="see-for" id="preview-for">Sent from Outlook or Gmail &middot; it starts &ldquo;Hi there,&rdquo;</p>
+  <iframe id="preview" src="preview-pasted.html" title="The Book Jason email, exactly as hosts will see it" loading="eager"></iframe>
 </section>
 
 <textarea class="fallback" id="fallback" aria-hidden="true" tabindex="-1" readonly></textarea>
-<script src="../assets/podcast-email.js?v=2"></script>
+<script src="../assets/podcast-email.js?v=3"></script>
 </body>
 </html>

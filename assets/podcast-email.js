@@ -2,7 +2,7 @@
 // Each "Copy the email" button puts TWO versions on the clipboard at once:
 //   text/html  = the finished email (email-for-pasting.html): what Outlook, Gmail and Apple Mail paste into a new message
 //   text/plain = the email's code for that tool: what Mailchimp's and Constant Contact's code boxes paste
-// (Jason pasted the code-only copy into Outlook and got raw code, 12-18.) Everything is loaded when the page opens,
+// (Jason pasted the code-only copy into Outlook and got raw code, 12-18; the pasted email is white since 10:44 PM.) Everything is loaded when the page opens,
 // so a click copies at once (Safari only allows a copy inside the click).
 (function () {
   'use strict';
@@ -77,6 +77,7 @@
         var s = document.getElementById('status-' + k);
         if (s) s.hidden = k !== tool;
       });
+      showPreview(tool === 'mail' ? 'pasted' : 'tool');
     }
   }
 
@@ -95,6 +96,19 @@
 
   // Size the preview frame to the email inside it.
   var frame = document.getElementById('preview');
+  // The preview follows the button: a paste from Outlook or Gmail sends the white version (Outlook's ordinary paste
+  // drops text colours, so a black background would turn the words black on black: Jason's test, 12-18 10:44 PM);
+  // Mailchimp and Constant Contact keep the code exactly, black design and each host's first name.
+  var PREVIEWS = {
+    pasted: ['preview-pasted.html', 'Sent from Outlook or Gmail \u00b7 it starts \u201cHi there,\u201d'],
+    tool: ['preview.html', 'Sent from Mailchimp or Constant Contact \u00b7 each host\u2019s first name goes in']
+  };
+  function showPreview(which) {
+    var p = PREVIEWS[which], cap = document.getElementById('preview-for');
+    if (!p || frame.getAttribute('src') === p[0]) return;
+    frame.setAttribute('src', p[0]);
+    if (cap) cap.textContent = p[1];
+  }
   function fit() {
     try {
       var d = frame.contentDocument;
