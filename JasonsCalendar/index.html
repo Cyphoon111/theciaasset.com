@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only this site's own script, Cloudflare's human check and PitchZing (the calendar). No inline scripts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://pitchzing-haro.pitchzing.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Jason's Calendar · The CIA Asset</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  Jason's Calendar (Jason, 2026-12-18): Jason, Adrienne and Julia sign in with their email and the password each set once
+  (setup link emailed to that person only), see every show booking, add the video join link and/or dial-in the PR team
+  secured from the host, and click to join. Data: PitchZing /public/book-team/* (worker/src/showteam.mjs). Script:
+  /assets/calendar.js.
+-->
+<style>
+  :root { --paper: #fff; --paper-2: #f6f5f1; --ink: #0b0b0d; --ink-2: #3b3b42; --muted: #6b6b73; --line: #e6e3da; --red: #e0121c; --red-ink: #b3121a; --ok: #157347; --okbg: #e8f6ee; --errbg: #fdecec; --warnbg: #fff6dc; --warn: #8a5a00; --cam: #e0121c; --radio: #1f4fd1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper-2); color: var(--ink); font: 400 16px/1.5 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+  .bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar__in { max-width: 1200px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 400 20px/1 Anton, Impact, sans-serif; letter-spacing: .04em; }
+  .brand b { color: var(--red); font-weight: 400; }
+  .brand__mark { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); position: relative; }
+  .brand__mark::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--red); }
+  .bar .sp { flex: 1; }
+  .who { font-size: 14px; color: var(--ink-2); }
+  .who b { color: var(--ink); }
+  main { max-width: 1200px; margin: 0 auto; padding: 22px 16px 60px; }
+  h1 { margin: 0; font: 400 clamp(30px, 5vw, 46px)/1 Anton, Impact, sans-serif; text-transform: uppercase; }
+  h1 b { color: var(--red); font-weight: 400; }
+  .sub { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
+  /* sign-in and setup */
+  .gate { max-width: 460px; margin: 6vh auto 0; background: var(--paper); border-radius: 16px; border-top: 4px solid var(--red); padding: 28px 26px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); }
+  .gate h1 { font-size: 38px; }
+  .gate p.sub { margin: 8px 0 20px; }
+  .f { display: block; margin: 0 0 14px; }
+  .f > span { display: block; margin: 0 0 6px; font: 800 13px/1.2 Inter, sans-serif; }
+  .f > span i { font-style: normal; font-weight: 600; color: var(--muted); }
+  input[type=text], input[type=email], input[type=password], input[type=url], input[type=tel], input[type=date], textarea { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1 Inter, sans-serif; color: var(--ink); background: #fff; outline: none; -webkit-appearance: none; appearance: none; }
+  input[type=date] { line-height: 46px; }
+  input[readonly] { background: var(--paper-2); color: var(--ink-2); }
+  textarea { height: auto; min-height: 70px; padding: 10px 14px; line-height: 1.45; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
+  .bad { border-color: var(--red) !important; background: #fff8f8 !important; }
+  .pw { position: relative; }
+  .pw input { padding-right: 76px; }
+  .pw button { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--paper-2); font: 700 13px/1 Inter, sans-serif; color: var(--ink-2); cursor: pointer; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 0 20px; border: 1.5px solid transparent; border-radius: 999px; font: 800 16px/1 Inter, sans-serif; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn--red { background: var(--red); color: #fff; box-shadow: 0 12px 26px -16px rgba(224,18,28,.8); }
+  .btn--red:hover, .btn--red:focus-visible { background: var(--red-ink); }
+  .btn--ghost { background: #fff; color: var(--ink); border-color: #d5d0c4; }
+  .btn--ghost:hover { border-color: var(--red); color: var(--red-ink); }
+  .btn--small { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  .btn--wide { width: 100%; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .linkish { display: inline; padding: 0; border: 0; background: none; font: 600 14px/1.4 Inter, sans-serif; color: var(--ink-2); text-decoration: underline; cursor: pointer; }
+  .linkish:hover { color: var(--red-ink); }
+  .msg { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; font-size: 15px; background: var(--errbg); color: var(--red-ink); }
+  .msg.ok { background: var(--okbg); color: var(--ok); }
+  .human { margin: 0 0 10px; }
+  .hint { margin: -6px 0 14px; color: var(--muted); font-size: 13.5px; }
+  .gate .alt { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
+  /* the calendar */
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 0 0 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs button { min-height: 42px; padding: 0 16px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 800 14px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+  .tabs button:hover { border-color: var(--red); }
+  .tabs button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tabs .n { display: inline-block; min-width: 22px; margin-left: 6px; padding: 2px 6px; border-radius: 999px; background: var(--red); color: #fff; font-size: 12px; }
+  .note { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .day { margin: 22px 0 10px; font: 700 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .day b { color: var(--red); }
+  .bk { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; margin: 0 0 12px; padding: 18px; background: var(--paper); border-radius: 14px; border-left: 5px solid var(--cam); box-shadow: 0 14px 34px -26px rgba(0,0,0,.4); transition: box-shadow .15s; }
+  .bk.radio { border-left-color: var(--radio); }
+  .bk:hover { box-shadow: 0 0 0 3px rgba(224,18,28,.14), 0 14px 34px -26px rgba(0,0,0,.4); }
+  .bk.radio:hover { box-shadow: 0 0 0 3px rgba(31,79,209,.16), 0 14px 34px -26px rgba(0,0,0,.4); }
+  .bk.cx { opacity: .55; border-left-color: #b9b5aa; }
+  .bk .t { font: 400 26px/1.05 Anton, Impact, sans-serif; }
+  .bk .t small { display: block; margin-top: 6px; font: 600 13px/1.35 Inter, sans-serif; color: var(--muted); }
+  .bk .soon { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: var(--warnbg); color: var(--warn); font: 800 12px/1.2 Inter, sans-serif; }
+  .bk .soon.live { background: var(--red); color: #fff; }
+  .bk h3 { margin: 0 0 4px; font: 800 20px/1.25 Inter, sans-serif; }
+  .tag { display: inline-block; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: #fff1f1; color: var(--red-ink); font: 800 11.5px/1.2 Inter, sans-serif; vertical-align: 3px; }
+  .radio .tag.fmt { background: #eaf0ff; color: var(--radio); }
+  .tag.gray { background: var(--paper-2); color: var(--muted); }
+  .meta { margin: 0 0 12px; color: var(--ink-2); font-size: 14.5px; }
+  .meta a { color: var(--ink-2); }
+  .join { padding: 14px; border-radius: 12px; background: var(--paper-2); }
+  .join .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; }
+  .join .row:last-child { margin-bottom: 0; }
+  .join .lbl { width: 100%; margin: 0 0 -2px; font: 800 12px/1.2 Inter, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .join .call { font: 700 16px/1.3 Inter, sans-serif; color: var(--ink); text-decoration: none; }
+  .join .call:hover { color: var(--red-ink); text-decoration: underline; }
+  .join .notes { margin: 0 0 10px; white-space: pre-wrap; font-size: 14.5px; }
+  .join .by { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .join .none { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; background: var(--warnbg); color: var(--warn); font-size: 14px; font-weight: 600; }
+  .copy { min-height: 32px; padding: 0 10px; border: 1px solid #d5d0c4; border-radius: 8px; background: #fff; font: 700 12.5px/1 Inter, sans-serif; color: var(--ink-2); cursor: pointer; }
+  .copy:hover { border-color: var(--red); }
+  .edit { margin-top: 12px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+  .edit .two { display: grid; grid-template-columns: 1fr 200px; gap: 12px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .acts .right { margin-left: auto; }
+  .empty { padding: 26px; border-radius: 14px; background: var(--paper); color: var(--ink-2); text-align: center; }
+  .err { color: var(--red-ink); font-weight: 600; }
+  /* month */
+  .mhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+  .mhead h2 { margin: 0 8px; font: 400 28px/1 Anton, Impact, sans-serif; text-transform: uppercase; }
+  .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .month .wd { padding: 4px 6px; font: 700 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cell { min-height: 104px; padding: 6px; border-radius: 10px; background: var(--paper); }
+  .cell.out { background: transparent; }
+  .cell.today { box-shadow: inset 0 0 0 2px var(--red); }
+  .cell .dn { font: 700 13px/1 Inter, sans-serif; color: var(--ink-2); margin: 2px 2px 6px; }
+  .chip { display: block; width: 100%; margin: 0 0 4px; padding: 4px 6px; border: 0; border-radius: 6px; background: #fff1f1; color: var(--red-ink); font: 700 12px/1.25 Inter, sans-serif; text-align: left; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip.radio { background: #eaf0ff; color: var(--radio); }
+  .chip.busy { background: #ecebe6; color: var(--muted); cursor: default; }
+  .chip.cx { text-decoration: line-through; opacity: .6; }
+  .chip:hover:not(.busy) { filter: brightness(.96); }
+  .chip .ic { margin-right: 3px; }
+  /* busy times */
+  .blockform { padding: 18px; margin: 0 0 16px; background: var(--paper); border-radius: 14px; }
+  .blockform h3, .sect { margin: 0 0 12px; font: 800 18px/1.2 Inter, sans-serif; }
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .seg button { min-height: 42px; padding: 0 16px; border: 1.5px solid #d5d0c4; border-radius: 999px; background: #fff; font: 800 14px/1 Inter, sans-serif; cursor: pointer; }
+  .seg button[aria-pressed=true] { border-color: var(--red); background: #fff1f1; color: var(--red-ink); }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .busy { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin: 0 0 8px; background: var(--paper); border-radius: 12px; }
+  .busy div { flex: 1; }
+  .busy small { display: block; color: var(--muted); }
+  /* time picker (as on the booking page) */
+  .tp { position: relative; }
+  .tpbtn { width: 100%; height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; background: #fff; font: 500 16px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; text-align: left; }
+  .tpbtn.empty .tpval { color: #8a8a92; }
+  .tpbtn svg { width: 20px; height: 20px; color: var(--ink-2); }
+  .tppop { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: min(340px, calc(100vw - 32px)); padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
+  .tppop.right { left: auto; right: 0; }
+  .tpcols { display: grid; grid-template-columns: 3fr 3.4fr 1.3fr; gap: 10px; }
+  .tph { padding: 2px 0 7px; font: 700 11px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .tpgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+  .tpcol.p .tpgrid { grid-template-columns: 1fr; }
+  .tpgrid button { height: 34px; padding: 0; border: 0; border-radius: 8px; background: var(--paper-2); font: 600 15px/1 Inter, sans-serif; cursor: pointer; }
+  .tpgrid button:hover { background: #fff1f1; color: var(--red-ink); }
+  .tpgrid button[aria-pressed=true] { background: var(--red); color: #fff; }
+  .tpdone { width: 100%; height: 40px; margin-top: 10px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 15px/1 Inter, sans-serif; cursor: pointer; }
+  /* pop-up */
+  .ov { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,11,13,.6); }
+  .pop { width: 100%; max-width: 760px; max-height: calc(100vh - 32px); overflow: auto; background: var(--paper-2); border-radius: 16px; padding: 16px; }
+  .pop.small { max-width: 460px; background: #fff; padding: 24px; }
+  .pop.small h3 { margin: 0 0 8px; font: 400 28px/1.05 Anton, Impact, sans-serif; text-transform: uppercase; }
+  .pop .bk { margin: 0; }
+  .toast { position: fixed; left: 50%; bottom: 22px; z-index: 60; transform: translateX(-50%); padding: 12px 18px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 14px/1.2 Inter, sans-serif; box-shadow: 0 16px 40px -16px rgba(0,0,0,.6); }
+  @media (max-width: 760px) {
+    .bk { grid-template-columns: 1fr; gap: 10px; }
+    .edit .two, .grid3 { grid-template-columns: 1fr; }
+    .cell { min-height: 74px; padding: 4px; }
+    .chip { font-size: 10.5px; padding: 3px 4px; }
+    .chip .tm { display: none; }
+    .who span { display: none; }
+    .mhead h2 { order: -1; width: 100%; margin: 0; font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar__in">
+  <a class="brand" href="https://theciaasset.com/"><span class="brand__mark" aria-hidden="true"></span><span>THE <b>CIA</b> ASSET</span></a>
+  <span class="sp"></span>
+  <span class="who" id="who" hidden><span>Signed in as </span><b id="whoName"></b></span>
+  <button type="button" class="btn btn--ghost btn--small" id="signout" hidden>Sign out</button>
+</div></header>
+
+<main>
+  <!-- sign in -->
+  <section class="gate" id="gSignin" hidden>
+    <h1>Jason's <b>Calendar</b></h1>
+    <p class="sub">Show bookings for Jason Sullivan. For Jason, Adrienne and Julia.</p>
+    <form id="fSignin" novalidate>
+      <label class="f"><span>Email</span><input type="email" id="siEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+      <label class="f"><span>Password</span><span class="pw"><input type="password" id="siPw" autocomplete="current-password" required><button type="button" data-show="siPw">Show</button></span></label>
+      <p class="msg" id="siMsg" role="alert" hidden></p>
+      <div class="human" id="human1"></div>
+      <button class="btn btn--red btn--wide" type="submit" id="siGo">Sign in</button>
+    </form>
+    <p class="alt"><button type="button" class="linkish" id="toLink">First time here, or forgot your password? Set up or reset my password</button></p>
+  </section>
+
+  <!-- ask for a setup / reset link -->
+  <section class="gate" id="gLink" hidden>
+    <h1>Set your <b>password</b></h1>
+    <p class="sub">Enter your email. We'll send a link to it (and only to it) to choose your password. The link works once, within an hour.</p>
+    <form id="fLink" novalidate>
+      <label class="f"><span>Your email</span><input type="email" id="lkEmail" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required></label>
+      <p class="msg" id="lkMsg" role="alert" hidden></p>
+      <div class="human" id="human2"></div>
+      <button class="btn btn--red btn--wide" type="submit" id="lkGo">Email me a link</button>
+    </form>
+    <p class="alt"><button type="button" class="linkish" id="toSignin">Back to sign in</button></p>
+  </section>
+
+  <!-- choose a password (from the emailed link) -->
+  <section class="gate" id="gSetup" hidden>
+    <h1>Choose your <b>password</b></h1>
+    <p class="sub">You'll sign in to Jason's Calendar with your email and this password.</p>
+    <form id="fSetup" novalidate>
+      <label class="f"><span>Username (your email)</span><input type="email" id="suEmail" autocomplete="username" readonly></label>
+      <label class="f"><span>New password</span><span class="pw"><input type="password" id="suPw" autocomplete="new-password" minlength="10" required><button type="button" data-show="suPw">Show</button></span></label>
+      <p class="hint">At least 10 characters. A short phrase you'll remember works well.</p>
+      <label class="f"><span>Type it again</span><span class="pw"><input type="password" id="suPw2" autocomplete="new-password" required><button type="button" data-show="suPw2">Show</button></span></label>
+      <p class="msg" id="suMsg" role="alert" hidden></p>
+      <button class="btn btn--red btn--wide" type="submit" id="suGo">Save my password and open the calendar</button>
+    </form>
+  </section>
+
+  <!-- the calendar -->
+  <section id="cal" hidden>
+    <div class="top">
+      <div><h1>Jason's <b>Calendar</b></h1><p class="sub" id="tzLine"></p></div>
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" data-view="up" aria-pressed="true">Upcoming<span class="n" id="nUp" hidden></span></button>
+        <button type="button" data-view="month" aria-pressed="false">Month</button>
+        <button type="button" data-view="busy" aria-pressed="false">Busy times</button>
+        <button type="button" data-view="past" aria-pressed="false">Past</button>
+      </div>
+    </div>
+    <p class="msg" id="calMsg" role="alert" hidden></p>
+    <div id="vUp"></div>
+    <div id="vMonth" hidden></div>
+    <div id="vBusy" hidden>
+      <form class="blockform" id="fBlock" novalidate>
+        <h3>Block a time (Jason is busy)</h3>
+        <p class="note">Shows can't book a busy time. Times are Pacific (Jason's time).</p>
+        <div class="seg" role="group" aria-label="How long">
+          <button type="button" data-allday="1" aria-pressed="true">All day (7 AM – 7 PM)</button>
+          <button type="button" data-allday="0" aria-pressed="false">Part of the day</button>
+        </div>
+        <div class="grid3">
+          <label class="f"><span>Date</span><input type="date" id="bkDate" required></label>
+          <div class="f" id="bkStartF" hidden><span id="bkStartLbl">From (Pacific)</span><div class="tp" data-tp="bkStart"></div></div>
+          <div class="f" id="bkEndF" hidden><span id="bkEndLbl">Until (Pacific)</span><div class="tp" data-tp="bkEnd" data-right="1"></div></div>
+        </div>
+        <label class="f"><span>Note <i>(optional, only the team sees it)</i></span><input type="text" id="bkLabel" maxlength="120" placeholder="e.g. Travel, court, family"></label>
+        <p class="msg" id="bkMsg" role="alert" hidden></p>
+        <button class="btn btn--red" type="submit">Block this time</button>
+      </form>
+      <h3 class="sect">Upcoming busy times</h3>
+      <div id="busyList"></div>
+    </div>
+    <div id="vPast" hidden></div>
+  </section>
+</main>
+
+<div class="ov" id="ov" hidden><div class="pop" id="pop" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../assets/calendar.js?v=1"></script>
+</body>
+</html>
