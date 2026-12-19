@@ -121,6 +121,9 @@
   .tpgrid button { height: 34px; padding: 0; border: 0; border-radius: 8px; background: var(--paper-2); font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
   .tpgrid button:hover { background: #fff1f1; color: var(--red-ink); }
   .tpgrid button[aria-pressed=true] { background: var(--red); color: #fff; }
+  /* times outside Jason's hours (7 AM – 7 PM Pacific on their clock), too soon, or too short/long: visible but greyed, not pressable */
+  .tpgrid button:disabled, .tpgrid button:disabled:hover { background: transparent; color: #cfcbc2; cursor: not-allowed; text-decoration: line-through; text-decoration-color: rgba(0,0,0,.18); }
+  .tpnote { margin: 9px 2px 0; font-size: 12.5px; line-height: 1.35; color: var(--muted); text-align: center; }
   .tpdone { width: 100%; height: 40px; margin-top: 10px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 15px/1 Inter, sans-serif; cursor: pointer; }
   .jt { margin: 10px 0 14px; min-height: 22px; font-size: 14px; color: var(--ink-2); }
   .jt b { color: var(--ink); }
@@ -292,6 +295,6 @@
 <div class="ov" id="ov" hidden>
   <div class="pop" id="pop" role="dialog" aria-modal="true" aria-live="assertive" tabindex="-1"></div>
 </div>
-<script src="../assets/book.js?v=2"></script>
+<script src="../assets/book.js?v=3"></script>
 </body>
 </html>

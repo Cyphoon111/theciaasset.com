@@ -81,7 +81,7 @@
       return '<button type="button" data-tz="' + esc(z[0]) + '" aria-pressed="' + (z[0] === tz) + '">' + esc(z[1]) + '</button>';
     }).join('');
   }
-  function pickTz(z) { tz = z; drawTz(); hint(); showPicker(false); }
+  function pickTz(z) { tz = z; drawTz(); if (TP.start) recheck(); else hint(); showPicker(false); }
   function showPicker(on) {
     $('tzPick').hidden = !on; $('tzChange').textContent = on ? 'Close' : 'Change'; $('tzChange').setAttribute('aria-expanded', on ? 'true' : 'false');
     if (on) { $('tzSearch').value = ''; $('tzResults').innerHTML = ''; place($('tzPick'), $('tzPick').parentNode, false, true); $('tzSearch').focus(); }
@@ -122,19 +122,52 @@
     drawPicker(id);
     if (!quiet) { $(id).dispatchEvent(new Event('change', { bubbles: true })); }
   }
+  // ---- which times can be picked (Jason, 2026-12-18: "since I am only taking booking from 7 AM - 7 PM Pacific, no one should
+  // be able to select a time outside that time period"). On the chosen date and in the booker's own time zone, every hour,
+  // minute and AM/PM button that would give a time outside 7 AM – 7 PM Pacific is greyed out and can't be pressed, and so are
+  // times under 2 hours from now and ends that make the interview shorter than 10 minutes or longer than 3 hours (the same
+  // rules the server applies, showbooking.mjs RULES). With no date chosen yet, today's date gives the hours.
+  var MIN_LEN = 10, MAX_LEN = 180, MINS = [];
+  for (var mm = 0; mm < 60; mm += 5) MINS.push(mm);
+  var pad2 = function (n) { return String(n).padStart(2, '0'); };
+  var to24 = function (h, p) { return (h % 12) + (p === 'PM' ? 12 : 0); };
+  function checkDate() { return $('date').value || ymd(wall(Date.now(), tz)); }
+  function okTime(id, H, M) {
+    var d = checkDate(), ms = toUtc(d, pad2(H) + ':' + pad2(M), tz);
+    if (ms == null) return false;   // a clock time that doesn't exist that day (the spring-forward hour)
+    var w = wall(ms, JASON_TZ), mins = w.h * 60 + w.mi, soon = Date.now() + NOTICE_MIN * 60000, dated = !!$('date').value;
+    if (id === 'start') return mins >= DAY_START && mins <= DAY_END - MIN_LEN && !(dated && ms < soon);
+    if (mins < DAY_START + MIN_LEN || mins > DAY_END || (dated && ms < soon + MIN_LEN * 60000)) return false;
+    var a = $('start').value ? toUtc(d, $('start').value, tz) : null;
+    if (a != null) { var len = (ms - a) / 60000; if (len < MIN_LEN || len > MAX_LEN || ymd(wall(a, JASON_TZ)) !== ymd(w)) return false; }
+    return true;
+  }
+  function okValue(id, v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return !!m && okTime(id, +m[1], +m[2]); }
+  function hourOk(id, h, p) { var H = to24(h, p); return MINS.some(function (m) { return okTime(id, H, m); }); }
+  function nearestMin(id, h, p, m) {
+    var H = to24(h, p); return MINS.filter(function (x) { return okTime(id, H, x); }).sort(function (a, b) { return Math.abs(a - m) - Math.abs(b - m); })[0];
+  }
   function drawPicker(id) {
     var st = TP[id], col = function (part, head, items) {
       return '<div class="tpcol ' + part + '" role="group" aria-label="' + head + '"><div class="tph">' + head + '</div><div class="tpgrid">' + items.map(function (x) {
-        return '<button type="button" data-part="' + part + '" data-v="' + x[0] + '" aria-pressed="' + (st[part] === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+        return '<button type="button" data-part="' + part + '" data-v="' + x[0] + '" aria-pressed="' + (st[part] === x[0]) + '"' + (x[2] ? ' disabled' : '') + '>' + x[1] + '</button>'; }).join('') + '</div></div>';
     };
-    var hours = [], mins = [];
-    for (var h = 1; h <= 12; h++) hours.push([h, String(h)]);
-    for (var m = 0; m < 60; m += 5) mins.push([m, ':' + String(m).padStart(2, '0')]);
-    $(id + 'Pop').innerHTML = '<div class="tpcols">' + col('h', 'Hour', hours) + col('m', 'Minutes', mins) + col('p', 'AM/PM', [['AM', 'AM'], ['PM', 'PM']]) + '</div><button type="button" class="tpdone">Done</button>';
+    var hours = [], mins = [], pOk = { AM: false, PM: false };
+    for (var h = 1; h <= 12; h++) {
+      var am = hourOk(id, h, 'AM'), pm = hourOk(id, h, 'PM');
+      if (am) pOk.AM = true; if (pm) pOk.PM = true;
+      hours.push([h, String(h), st.p === 'AM' ? !am : st.p === 'PM' ? !pm : !am && !pm]);   // by the AM/PM chosen, else either
+    }
+    MINS.forEach(function (m) { mins.push([m, ':' + pad2(m), st.h != null && st.p != null && !okTime(id, to24(st.h, st.p), m)]); });
+    var noon = toUtc(checkDate(), '12:00', tz), any = pOk.AM || pOk.PM;
+    var note = !any ? 'No times left on this date. Please pick another date.'
+      : 'Jason\'s hours: 7 AM – 7 PM Pacific' + (tz !== JASON_TZ && noon != null ? ' = ' + hoursOnTheirClock(noon) + ' your time' : '') + '. Times outside them are greyed out.';
+    $(id + 'Pop').innerHTML = '<div class="tpcols">' + col('h', 'Hour', hours) + col('m', 'Minutes', mins) + col('p', 'AM/PM', [['AM', 'AM', !pOk.AM], ['PM', 'PM', !pOk.PM]]) + '</div>' +
+      '<p class="tpnote">' + esc(note) + '</p><button type="button" class="tpdone">Done</button>';
   }
   function openPicker(id, on) {
     Object.keys(TP).forEach(function (k) { if (k !== id || !on) { $(k + 'Pop').hidden = true; $(k + 'Btn').setAttribute('aria-expanded', 'false'); } });
-    if (on) { $(id + 'Pop').hidden = false; $(id + 'Btn').setAttribute('aria-expanded', 'true'); place($(id + 'Pop'), $(id + 'Tp')); $(id + 'Pop').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    if (on) { drawPicker(id); $(id + 'Pop').hidden = false; $(id + 'Btn').setAttribute('aria-expanded', 'true'); place($(id + 'Pop'), $(id + 'Tp')); $(id + 'Pop').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }
   ['start', 'end'].forEach(function (id) {
     TP[id] = { h: null, m: null, p: null };
@@ -144,14 +177,22 @@
       e.stopPropagation();   // the buttons are redrawn below; the page's outside-click check must not see a detached target
       if (id === 'end' && e.target.closest('[data-part]')) endAuto = false;
       if (e.target.closest('.tpdone')) { openPicker(id, false); $(id + 'Btn').focus(); return; }
-      var b = e.target.closest('[data-part]'); if (!b) return;
+      var b = e.target.closest('[data-part]'); if (!b || b.disabled) return;
       var st = TP[id], part = b.getAttribute('data-part'), v = b.getAttribute('data-v');
-      st[part] = part === 'p' ? v : +v;
-      // an hour alone is enough: on the hour, and AM for 7–11, PM otherwise (the change is one tap)
-      if (part === 'h') { if (st.m == null) st.m = 0; if (st.p == null) st.p = st.h >= 7 && st.h <= 11 ? 'AM' : 'PM'; }
-      if (st.h == null) { drawPicker(id); return; }
-      var H = (st.h % 12) + (st.p === 'PM' ? 12 : 0);
-      setTime(id, String(H).padStart(2, '0') + ':' + String(st.m || 0).padStart(2, '0'));
+      if (part === 'h') {
+        // an hour alone is enough: the AM or PM that is open for that hour (AM for 7–11 when both are), and the nearest open minute
+        st.h = +v;
+        var p = st.p || (st.h >= 7 && st.h <= 11 ? 'AM' : 'PM');
+        if (!hourOk(id, st.h, p)) p = p === 'AM' ? 'PM' : 'AM';
+        st.p = p; st.m = nearestMin(id, st.h, st.p, st.m == null ? 0 : st.m);
+      } else if (part === 'p') {
+        st.p = v;
+        if (st.h != null) { if (hourOk(id, st.h, st.p)) st.m = nearestMin(id, st.h, st.p, st.m == null ? 0 : st.m); else st.h = null; }
+      } else st.m = +v;
+      if (st.h == null) {   // no hour (yet, or the one they had is closed in the AM/PM they switched to): keep their other choices
+        var keep = { p: st.p, m: st.m }; if ($(id).value) setTime(id, ''); st.p = keep.p; st.m = keep.m; drawPicker(id); return;
+      }
+      setTime(id, pad2(to24(st.h, st.p)) + ':' + pad2(st.m));
     });
   });
   document.addEventListener('click', function (e) { if (!e.target.closest('.tp')) openPicker(null, false); });
@@ -184,12 +225,25 @@
   }
   ['date', 'start', 'end'].forEach(function (id) { $(id).addEventListener('input', hint); $(id).addEventListener('change', hint); });
   // a start with no end yet (or an end we filled in): an hour later by default
+  // (or the latest open end before that, e.g. 7 PM Pacific); an end they chose stays while it still works with the new start
   $('start').addEventListener('change', function () {
     var m = /^(\d{1,2}):(\d{2})/.exec($('start').value);
-    if (!m || ($('end').value && !endAuto)) return;
-    var t = Math.min(+m[1] * 60 + +m[2] + 60, 23 * 60 + 55);
-    setTime('end', String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0')); endAuto = true;
+    if (!m || ($('end').value && !endAuto && okValue('end', $('end').value))) { drawPicker('end'); return; }
+    var s = +m[1] * 60 + +m[2];
+    for (var t = Math.min(s + 60, 23 * 60 + 55); t >= s + MIN_LEN; t -= 5) {
+      if (okTime('end', Math.floor(t / 60), t % 60)) { setTime('end', pad2(Math.floor(t / 60)) + ':' + pad2(t % 60)); endAuto = true; return; }
+    }
+    if ($('end').value) setTime('end', ''); else drawPicker('end'); endAuto = true;
   });
+  // a new date or time zone: a time that is no longer open there is taken off (never kept to fail at the server)
+  function recheck() {
+    var gone = false;
+    if ($('start').value && !okValue('start', $('start').value)) { setTime('start', ''); gone = true; }
+    if ($('end').value && !okValue('end', $('end').value)) { setTime('end', ''); gone = true; }
+    drawPicker('start'); drawPicker('end'); hint();
+    if (gone) { $('jt').className = 'jt warn'; $('jt').textContent = 'Please choose the time again: the one you had is outside Jason\'s hours (or under 2 hours away) for this date and time zone.'; }
+  }
+  $('date').addEventListener('change', recheck);
   // the format toggle (a class too, for browsers without :has)
   $('fmt').addEventListener('change', function () {
     Array.prototype.forEach.call($('fmt').querySelectorAll('label'), function (l) { l.classList.toggle('on', l.querySelector('input').checked); });
