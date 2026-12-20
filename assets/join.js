@@ -32,6 +32,17 @@
     if (has && !d.saved) $('intro').textContent = "Jason's calendar already has these join details. If anything has changed, update them here.";
   }
 
+  // Jason, 2026-12-20: hosts can copy both PR addresses at once to paste into their own email
+  var PR_EMAILS = 'amazzone@transmediagroup.com, julia@transmediagroup.com';
+  $('copyPr').addEventListener('click', function () {
+    function done(ok) { $('copied').textContent = ok ? 'Copied: ' + PR_EMAILS + '. Paste them into your email.' : 'Select the two addresses above and copy them.'; }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = PR_EMAILS; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } document.body.removeChild(ta); done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PR_EMAILS).then(function () { done(true); }, fallback); else fallback();
+  });
+
   if (!token) { fatal("This link is missing its key. Please use the button in your reminder email, or email Jason's PR team at TransMedia: Adrienne Mazzone (amazzone@transmediagroup.com) and cc Julia Didner (julia@transmediagroup.com)."); return; }
   call({ t: token }).then(function (d) { if (d._s !== 200 || !d.ok) { fatal(d.error || "This link couldn't be opened. Please try again in a minute."); return; } fill(d); });
 

@@ -62,8 +62,16 @@
   .btn:disabled { opacity: .6; cursor: default; }
   .fine { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
   .fine a { color: var(--ink-2); }
-  .fine a.mail { color: var(--red-ink); font-weight: 700; overflow-wrap: anywhere; }
-  .fine a.mail:hover { color: var(--red); }
+  .pr { margin: 20px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--paper-2); }
+  .pr__q { margin: 0 0 6px; color: var(--ink-2); font-size: 14.5px; }
+  .pr__who { margin: 0 0 12px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; user-select: all; -webkit-user-select: all; }
+  .pr__who b { font-weight: 700; overflow-wrap: anywhere; }
+  .pr__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #d5d0c4; background: #fff; color: var(--ink); font: 700 15px/1 Inter, sans-serif; text-decoration: none; cursor: pointer; }
+  .pbtn:hover { border-color: var(--red); color: var(--red-ink); }
+  .pbtn--red { background: var(--red); border-color: var(--red); color: #fff; }
+  .pbtn--red:hover { background: var(--red-ink); border-color: var(--red-ink); color: #fff; }
+  .pr__done { margin: 8px 0 0; min-height: 1.2em; font-size: 14px; font-weight: 700; color: var(--ok); }
   .order { display: flex; flex-direction: column; }
   .order.radio .vid { order: 2; }
   @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 0; } .card { padding: 20px 16px; } }
@@ -107,9 +115,17 @@
         <button class="btn" id="save" type="submit">Send to Jason's calendar</button>
       </form>
     </div>
-    <p class="fine">Questions? Email Jason's PR team at TransMedia: <a class="mail" href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Join%20details%20for%20Jason%20Sullivan">Adrienne Mazzone (amazzone@transmediagroup.com) and cc Julia Didner (julia@transmediagroup.com)</a></p>
+    <div class="pr">
+      <p class="pr__q">Questions? Email Jason's PR team at TransMedia:</p>
+      <p class="pr__who"><span>Adrienne Mazzone: <b>amazzone@transmediagroup.com</b></span><span>cc Julia Didner: <b>julia@transmediagroup.com</b></span></p>
+      <div class="pr__btns">
+        <button class="pbtn pbtn--red" id="copyPr" type="button">Copy both emails</button>
+        <a class="pbtn" href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Join%20details%20for%20Jason%20Sullivan">Open a new email to them</a>
+      </div>
+      <p class="pr__done" id="copied" role="status" aria-live="polite"></p>
+    </div>
   </div>
 </main>
-<script src="../../assets/join.js?v=1"></script>
+<script src="../../assets/join.js?v=2"></script>
 </body>
 </html>
