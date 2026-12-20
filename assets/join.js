@@ -33,7 +33,7 @@
   }
 
   // Jason, 2026-12-20: hosts can copy both PR addresses at once to paste into their own email
-  var PR_EMAILS = 'amazzone@transmediagroup.com, julia@transmediagroup.com';
+  var PR_EMAILS = 'amazzone@transmediagroup.com; julia@transmediagroup.com'; // semicolons: Outlook takes a comma list as one bad address; a semicolon list pastes as two recipients (checked in Jason's Outlook 12-20)
   $('copyPr').addEventListener('click', function () {
     function done(ok) { $('copied').textContent = ok ? 'Copied: ' + PR_EMAILS + '. Paste them into your email.' : 'Select the two addresses above and copy them.'; }
     function fallback() {
