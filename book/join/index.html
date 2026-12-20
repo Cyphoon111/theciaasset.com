@@ -62,6 +62,8 @@
   .btn:disabled { opacity: .6; cursor: default; }
   .fine { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
   .fine a { color: var(--ink-2); }
+  .fine a.mail { color: var(--red-ink); font-weight: 700; overflow-wrap: anywhere; }
+  .fine a.mail:hover { color: var(--red); }
   .order { display: flex; flex-direction: column; }
   .order.radio .vid { order: 2; }
   @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 0; } .card { padding: 20px 16px; } }
@@ -105,7 +107,7 @@
         <button class="btn" id="save" type="submit">Send to Jason's calendar</button>
       </form>
     </div>
-    <p class="fine">Questions? Email Jason's PR team at TransMedia: <a href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Join%20details%20for%20Jason%20Sullivan">Adrienne Mazzone, cc Julia Didner</a>.</p>
+    <p class="fine">Questions? Email Jason's PR team at TransMedia: <a class="mail" href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Join%20details%20for%20Jason%20Sullivan">Adrienne Mazzone (amazzone@transmediagroup.com) and cc Julia Didner (julia@transmediagroup.com)</a></p>
   </div>
 </main>
 <script src="../../assets/join.js?v=1"></script>
