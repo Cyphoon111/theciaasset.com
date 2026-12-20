@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Content Security Policy: only these sources may run or load here; no inline scripts. Google Fonts, PitchZing (Jason's
+     booking calendar). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cloudflareinsights.com https://pitchzing-haro.pitchzing.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<title>Send Jason your join details · The CIA Asset</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  The host's join details (Jason, 2026-12-20). A host whose booking has no video link and no dial-in yet gets a reminder 1 hour
+  15 minutes before the interview; its button opens this page with a key for that one booking after # (the browser never
+  sends that part to a server). The page shows the booking and saves the host's video join link and/or dial-in straight onto
+  it in Jason's Calendar (PitchZing worker/src/shownotices.mjs, POST /public/book-site/join). No entry screen, no sounds.
+-->
+<style>
+  :root { --paper: #ffffff; --paper-2: #f6f5f1; --ink: #0b0b0d; --ink-2: #3b3b42; --muted: #6b6b73; --line: #e6e3da; --red: #e0121c; --red-ink: #b3121a; --ok: #157347; --okbg: #e8f6ee; --errbg: #fdecec; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper-2); color: var(--ink); font: 400 16px/1.55 Inter, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  .bar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar__in { max-width: 760px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 400 20px/1 Anton, Impact, sans-serif; letter-spacing: .04em; }
+  .brand b { color: var(--red); font-weight: 400; }
+  .brand__mark { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--ink); position: relative; }
+  .brand__mark::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--red); }
+  main { max-width: 760px; margin: 0 auto; padding: 26px 16px 56px; }
+  .kicker { margin: 0 0 8px; font: 700 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  h1 { margin: 0 0 16px; font: 400 clamp(32px, 6vw, 50px)/1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; }
+  h1 b { color: var(--red); font-weight: 400; }
+  .card { background: var(--paper); border-radius: 16px; border-top: 4px solid var(--red); padding: 24px 22px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.35); }
+  .bk { margin: 0 0 20px; padding: 14px 16px; border-radius: 12px; background: var(--paper-2); }
+  .bk .show { font: 800 20px/1.25 Inter, sans-serif; margin: 0 0 4px; }
+  .bk .when { font-weight: 700; color: var(--red-ink); }
+  .bk .sub { color: var(--ink-2); font-size: 14.5px; }
+  .test { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: #fff6d6; border: 1px solid #f0d78a; font-weight: 700; font-size: 14.5px; }
+  .intro { margin: 0 0 16px; color: var(--ink-2); }
+  .f { display: block; margin: 0 0 16px; }
+  .f > span { display: block; margin: 0 0 6px; font: 800 14px/1.25 Inter, sans-serif; }
+  .f > span i { font-style: normal; font-weight: 600; color: var(--muted); }
+  .f small { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+  .row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+  input, textarea { width: 100%; padding: 0 14px; border: 1px solid #d5d0c4; border-radius: 10px; font: 500 16px/1.3 Inter, sans-serif; background: #fff; color: var(--ink); outline: none; }
+  input { height: 52px; }
+  textarea { min-height: 92px; padding: 12px 14px; resize: vertical; }
+  input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(224,18,28,.15); }
+  input.bad { border-color: var(--red); background: #fff8f8; }
+  .msg { border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; font-size: 15px; background: var(--errbg); color: var(--red-ink); }
+  .msg.ok { background: var(--okbg); color: var(--ok); font-weight: 700; }
+  .msg a { color: inherit; font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 800 17px/1 Inter, sans-serif; cursor: pointer; box-shadow: 0 14px 30px -16px rgba(224,18,28,.8); }
+  .btn:hover, .btn:focus-visible { background: var(--red-ink); }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .fine { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
+  .fine a { color: var(--ink-2); }
+  .order { display: flex; flex-direction: column; }
+  .order.radio .vid { order: 2; }
+  @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 0; } .card { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar__in">
+  <a class="brand" href="https://theciaasset.com/"><span class="brand__mark" aria-hidden="true"></span><span>THE <b>CIA</b> ASSET</span></a>
+</div></header>
+<main>
+  <p class="kicker">Your interview with Jason Sullivan</p>
+  <h1>Send Jason your <b>join details</b></h1>
+  <div class="card">
+    <p id="loading">Loading your booking…</p>
+    <div id="err" class="msg" hidden></div>
+    <div id="app" hidden>
+      <p id="test" class="test" hidden>Test link: this shows the page as hosts see it. Nothing you enter here is saved.</p>
+      <div class="bk">
+        <p class="show" id="show"></p>
+        <div class="when" id="when"></div>
+        <div class="sub" id="whenJason" hidden></div>
+        <div class="sub" id="meta"></div>
+      </div>
+      <div id="ok" class="msg ok" hidden></div>
+      <div id="bad" class="msg" hidden></div>
+      <p class="intro" id="intro">Add your video join link, a dial-in number, or both. They go straight into Jason's calendar for this interview.</p>
+      <form id="form" novalidate>
+        <div class="order" id="order">
+          <label class="f vid"><span>Video join link <i>(Zoom, StreamYard, Riverside, etc.)</i></span>
+            <input type="url" id="videoUrl" inputmode="url" autocomplete="off" placeholder="https://zoom.us/j/…" maxlength="1000"></label>
+          <div class="row dial">
+            <label class="f"><span>Dial-in number</span>
+              <input type="tel" id="dialIn" autocomplete="off" placeholder="+1 (646) 555-0100" maxlength="80"></label>
+            <label class="f"><span>PIN / access code <i>(optional)</i></span>
+              <input type="text" id="dialPin" autocomplete="off" maxlength="40"></label>
+          </div>
+        </div>
+        <label class="f"><span>Anything Jason should know <i>(optional)</i></span>
+          <textarea id="notes" maxlength="500" placeholder="e.g. Please join 10 minutes early for a sound check."></textarea>
+          <small>Up to 500 characters.</small></label>
+        <button class="btn" id="save" type="submit">Send to Jason's calendar</button>
+      </form>
+    </div>
+    <p class="fine">Questions? Email Jason's PR team at TransMedia: <a href="mailto:amazzone@transmediagroup.com?cc=julia@transmediagroup.com&amp;subject=Join%20details%20for%20Jason%20Sullivan">Adrienne Mazzone, cc Julia Didner</a>.</p>
+  </div>
+</main>
+<script src="../../assets/join.js?v=1"></script>
+</body>
+</html>
